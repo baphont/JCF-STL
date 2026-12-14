@@ -1,2 +1,48 @@
 # JCF-STL
-Offline STL mesh inspector for 3D printing. Drop files to locate open edges, non-manifold geometry and sliver triangles in linked wireframe views. ｜ 離線 STL 網格檢查與異常定位
+
+**Find the gap before you slice.** Drag STL files into a local desktop inspector and step through suspicious geometry in two projections or a rotatable wireframe.
+
+**切片前先看缺口在哪裡。** 一次拖入多個 STL，從正視、俯視和旋轉線框逐處查看異常。全程在本機檢查，保留原檔。
+
+[繁體中文使用說明](README.zh-TW.md) · [Windows releases](https://github.com/baphont/JCF-STL/releases) · [Support the author / 支持作者](https://linktr.ee/tori.kira) · [Credits](CREDITS.md)
+
+![JCF-STL showing the 24 boundary edges of two openings in a generated gear, seen from the front and top](docs/preview.png)
+
+The sample has **two missing patches and 24 open edges**. An edge count alone cannot tell you how many holes to fix. The two views show which part of the rim needs attention.
+
+## Try it
+
+Windows, Python 3.11 recommended. The interface is in Traditional Chinese. From the extracted source folder in PowerShell, run these commands once to set up the environment.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe demo.py
+.\.venv\Scripts\python.exe . demo-gear.stl
+```
+
+The demo is a test fixture with deliberate holes. To open the empty inspector later, run `.\.venv\Scripts\python.exe .` or drop files on the Windows launcher. **The launcher needs a compatible Python environment.** It embeds the app code only. See [runtime options](README.zh-TW.md) for the FreeCAD 1.1 fallback.
+
+## Read the results
+
+- **Red** marks boundary edges, non-manifold edges or vertices, conflicting face winding, duplicate faces, near-zero areas and detected self-intersections.
+- **Orange** flags shells with reversed orientation and slivers with a longest-edge to altitude ratio over 1,000. A cavity or a sliver can be intentional.
+- Click a result with a nonzero count, then **下一處** (next) or **上一處** (previous). Scroll to zoom, drag to pan and double-click to reset. In **3D 旋轉**, drag to rotate and right-drag to pan. The projection includes hidden geometry.
+- **複製檢查結果** copies a text report. Each queued file runs in its own worker. The inspector never uploads or repairs the model.
+
+Coordinates are interpreted as mm. Only exactly coincident vertices are merged. Maximum file size is 220 MB and the face limit is one million. Intersection testing uses numerical tolerances and a candidate limit. An incomplete scan is flagged. Check wall thickness, fit, toolpaths and strength separately.
+
+## Test and build
+
+```powershell
+.\.venv\Scripts\python.exe test_mesh.py
+.\.venv\Scripts\python.exe build.py
+```
+
+The Windows build uses the 64-bit .NET Framework 4 C# compiler. Set `JCF_STL_PYTHON` to the full path of a compatible `pythonw.exe`, or place the launcher next to the configured `.venv` directory.
+
+## Contribute
+
+A star helps other makers find the project. [Report a problem](https://github.com/baphont/JCF-STL/issues) with the version, expected result and a minimal model you can share publicly. Please keep customer designs private.
+
+[MIT](LICENSE) · J.C. work · [References and dependency licenses](CREDITS.md)

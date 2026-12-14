@@ -1,0 +1,519 @@
+"""JCF-STL desktop entry point, and the isolated analyzer subprocess."""
+import sys
+from pathlib import Path
+import tempfile
+
+APP = Path(sys.argv[0]).resolve()
+if APP.name == '__main__.py':
+    APP = APP.parent
+
+
+def worker(source, output):
+    try:
+        import numpy as np
+        from inspect_stl import inspect
+        def report(value):
+            if sys.stdout:
+                print(value, flush=True)
+        data = inspect(source, report)
+        np.savez(output, **data)
+    except Exception as exc:
+        Path(output+'.error').write_text(str(exc)[:350], encoding='utf8')
+        return 1
+    return 0
+
+
+if len(sys.argv) == 4 and sys.argv[1] == '--worker':
+    sys.exit(worker(sys.argv[2], sys.argv[3]))
+
+from PySide6.QtCore import QProcess, Qt, QTimer
+from PySide6.QtGui import QIcon, QColor, QPainter, QPixmap, QPen
+from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel, QPushButton,
+    QComboBox, QCheckBox, QProgressBar, QFileDialog, QVBoxLayout, QHBoxLayout,
+    QFrame, QSizePolicy, QStackedWidget)
+import numpy as np
+from viewer import Projection, marks_for
+
+CHECKS = {
+    'boundary': ('開放邊', '邊', '只有一個面共用的邊。沿紅線找未封閉的輪廓。'),
+    'nonmanifold': ('非流形邊', '邊', '同一條邊連到三個以上的面。'),
+    'junctions': ('非流形頂點', '點', '多組面只在單一頂點接觸。'),
+    'winding': ('面朝向衝突', '面', '相鄰面方向不一致，標出衝突邊兩側的面。'),
+    'duplicate': ('重複三角面', '面', '同三點組成的所有重複面，包含第一面。'),
+    'zero': ('零或近零面積', '面', '面積小於或等於 10⁻¹² mm²，包含頂點重合及共線。'),
+    'intersect': ('自相交', '面', '穿插或重疊的三角面，排除一般共邊接觸。'),
+    'reversed': ('反向封閉殼', '面', '負體積封閉殼，先判斷是否為刻意保留的內腔。'),
+    'thin': ('極細長三角面', '面', '最長邊 ÷ 對應高度 > 1,000，面積仍大於零。')
+}
+ADVISORY = ('thin', 'reversed')
+STYLE = """
+QWidget { font-family:'Microsoft JhengHei UI','Segoe UI'; font-size:14px; color:#dedfe0; }
+QMainWindow,#root {background:#1e1e1e;}
+QFrame#panel {background:#252526; border:1px solid #3e3e42; border-radius:8px;}
+QPushButton,QComboBox {background:#353537;border:1px solid #505054;border-radius:5px;padding:7px 13px;color:white;}
+QPushButton:hover,QComboBox:hover {background:#48484c;}
+QPushButton:disabled {color:#888;background:#303032;border-color:#39393d;}
+QPushButton#primary {background:#2e7d32;border:1px solid #389441;font-weight:bold;}
+QPushButton#primary:hover {background:#388e3c;}
+QPushButton:checked {background:#234931;border:1px solid #55b86c;color:#ecfff2;}
+QComboBox QAbstractItemView {background:#303032;selection-background-color:#2e7d32;}
+QCheckBox {spacing:7px;}
+QCheckBox::indicator {width:14px;height:14px;}
+QLabel#muted {color:#b0b2b6;font-size:13px;}
+QLabel#heading {color:#fff;font-size:16px;font-weight:bold;}
+QLabel#brand {font-size:22px;font-weight:bold;color:white;}
+QPushButton[row="true"] {text-align:left;padding:5px 8px;border:1px solid transparent;background:transparent;}
+QPushButton[row="true"]:hover {background:#39393e;}
+QPushButton[row="true"]:checked {background:#424142;border:1px solid #777;}
+QFrame#drop {background:#252526;border:2px dashed #646568;border-radius:12px;}
+QLabel#dropTitle {color:white;font-size:23px;font-weight:bold;}
+QProgressBar{border:none;background:#353539;border-radius:2px;height:4px;}
+QProgressBar::chunk{background:#4caf50;}
+QToolTip {background:#202023;color:white;padding:5px;}
+"""
+
+
+def label(text='',style=''):
+    w=QLabel()
+    w.setTextFormat(Qt.PlainText)
+    w.setText(text)
+    w.setObjectName(style)
+    return w
+
+
+def row(*widgets):
+    box=QHBoxLayout()
+    box.setSpacing(8)
+    for w in widgets:
+        if w is None:
+            box.addStretch()
+        else:
+            box.addWidget(w)
+    return box
+
+
+def button(text,action,style=''):
+    w=QPushButton(text)
+    w.setObjectName(style)
+    w.clicked.connect(action)
+    return w
+
+
+def cube_icon(size):
+    canvas=QPixmap(size,size)
+    canvas.fill(Qt.transparent)
+    p=QPainter(canvas)
+    p.setRenderHint(QPainter.Antialiasing)
+    p.scale(size/64,size/64)
+    p.setPen(Qt.NoPen)
+    p.setBrush(QColor('#24652f'))
+    p.drawRoundedRect(0,0,64,64,14,14)
+    p.setPen(QPen(QColor('#dcffe2'),2.6))
+    for path in [[(32,8),(54,20),(54,44),(32,56),(10,44),(10,20),(32,8)],
+                 [(10,20),(32,32),(54,20)],[(32,32),(32,56)],[(10,20),(32,56),(54,20)]]:
+        for a,b in zip(path,path[1:]):
+            p.drawLine(*a,*b)
+    p.end()
+    return canvas
+
+
+class Window(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle('JCF-STL 1.0  |  STL 網格檢查')
+        self.setWindowIcon(QIcon(cube_icon(96)))
+        self.resize(1200,760)
+        self.setMinimumSize(950,650)
+        self.setAcceptDrops(True)
+        self.temp=tempfile.TemporaryDirectory(prefix='JCF-STL-')
+        self.paths=[]
+        self.queue=[]
+        self.finished={}
+        self.data=None
+        self.serial=0
+        self.proc=None
+        self.active_key=None
+        self.focus_index=-1
+        root=QWidget(objectName='root')
+        self.setCentralWidget(root)
+        layout=QVBoxLayout(root)
+        layout.setContentsMargins(18,15,18,12)
+        layout.setSpacing(12)
+        logo=label()
+        logo.setPixmap(cube_icon(34))
+        link=QLabel('<a href="https://linktr.ee/tori.kira" style="color:#65c671;text-decoration:none;font-weight:600">支持作者 · linktr.ee/tori.kira  ↗</a>')
+        link.setOpenExternalLinks(True)
+        self.picker=button('選擇 STL',self.choose,'primary')
+        self.picker.setShortcut('Ctrl+O')
+        layout.addLayout(row(logo,label('JCF-STL','brand'),label('  網格檢查','muted'),None,link))
+        self.selector=QComboBox()
+        self.selector.setMinimumWidth(160)
+        self.selector.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Fixed)
+        self.selector.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.selector.setPlaceholderText('拖入一個或多個 STL 檔案')
+        self.selector.currentIndexChanged.connect(self.display)
+        self.reload_btn=button('重新檢查',self.reload)
+        self.reload_btn.setEnabled(False)
+        layout.addLayout(row(self.selector,self.reload_btn,self.picker))
+        self.progress=QProgressBar()
+        self.progress.setTextVisible(False)
+        self.progress.setFixedHeight(4)
+        self.progress.setValue(0)
+        layout.addWidget(self.progress)
+        body=QHBoxLayout()
+        body.setSpacing(14)
+        layout.addLayout(body,1)
+        self.deck=QStackedWidget()
+        body.addWidget(self.deck,1)
+        self.drop=QFrame(objectName='drop')
+        dropbox=QVBoxLayout(self.drop)
+        dropbox.addStretch()
+        self.drop_icon=label()
+        self.drop_icon.setPixmap(cube_icon(68))
+        dropbox.addWidget(self.drop_icon,0,Qt.AlignHCenter)
+        self.drop_title=label('把 STL 拖到這裡','dropTitle')
+        self.drop_title.setAlignment(Qt.AlignCenter)
+        self.drop_title.setWordWrap(True)
+        dropbox.addSpacing(12)
+        dropbox.addWidget(self.drop_title)
+        self.drop_note=label('放開即開始檢查，也可將檔案拖到 JCF-STL.exe。','muted')
+        self.drop_note.setWordWrap(True)
+        self.drop_note.setAlignment(Qt.AlignCenter)
+        dropbox.addWidget(self.drop_note)
+        dropbox.addSpacing(14)
+        dropbox.addWidget(button('從電腦選取檔案',self.choose,'primary'),0,Qt.AlignHCenter)
+        dropbox.addStretch()
+        self.deck.addWidget(self.drop)
+        preview=QFrame(objectName='panel')
+        self.deck.addWidget(preview)
+        panel=QVBoxLayout(preview)
+        panel.setContentsMargins(12,12,12,10)
+        self.mode=QComboBox()
+        self.mode.addItems(['雙視圖','3D 旋轉','XY 俯視','XZ 正視','YZ 側視'])
+        self.mode.currentIndexChanged.connect(self.change_view)
+        self.wire=QCheckBox('顯示網格')
+        self.wire.setChecked(True)
+        self.wire.toggled.connect(self.toggle_wire)
+        self.reset_btn=button('回到全圖',self.reset)
+        panel.addLayout(row(self.mode,None,self.wire,self.reset_btn))
+        self.views=[]
+        self.boxes=[]
+        views=QHBoxLayout()
+        views.setSpacing(1)
+        panel.addLayout(views,1)
+        for plane,title in [('XZ','XZ   正視'),('XY','XY   俯視'),('3D','3D   旋轉'),('YZ','YZ   側視')]:
+            box=QFrame()
+            box.setStyleSheet('QFrame {background:#f5f7f8;color:#344b57;}')
+            inside=QVBoxLayout(box)
+            inside.setSpacing(0)
+            inside.setContentsMargins(0,0,0,10)
+            view=Projection(plane)
+            inside.addWidget(view,1)
+            inside.addWidget(label(title),0,Qt.AlignHCenter)
+            self.views.append(view)
+            self.boxes.append(box)
+            views.addWidget(box,1)
+        self.legend=label('● 紅色  網格異常      ● 橘色  建議檢視','muted')
+        self.legend.setTextFormat(Qt.RichText)
+        self.legend.setText('<span style="color:#ff7277">● 網格異常</span>　<span style="color:#f5a14e">● 建議檢視</span>　含背面及內壁')
+        self.prev=button('上一處',lambda:self.focus_issue(-1))
+        self.next=button('下一處',lambda:self.focus_issue(1))
+        self.position=label('','muted')
+        panel.addLayout(row(self.legend,None,self.position,self.prev,self.next))
+        self.help=label('','muted')
+        panel.addWidget(self.help)
+        self.change_view()
+        report=QFrame(objectName='panel')
+        report.setFixedWidth(292)
+        body.addWidget(report)
+        sidebar=QVBoxLayout(report)
+        sidebar.setContentsMargins(14,14,14,12)
+        sidebar.setSpacing(5)
+        self.verdict=label('等待檔案','heading')
+        sidebar.addWidget(self.verdict)
+        self.dims=label('尺寸  —','muted')
+        self.stats=label('三角面  —','muted')
+        sidebar.addWidget(self.dims)
+        sidebar.addWidget(self.stats)
+        sidebar.addSpacing(5)
+        self.rows={}
+        for key,(title,unit,desc) in CHECKS.items():
+            btn=button(title,lambda checked,k=key:self.filter(k))
+            btn.setProperty('row',True)
+            btn.setCheckable(True)
+            btn.setToolTip(desc)
+            num=label('—')
+            num.setMinimumWidth(72)
+            num.setAlignment(Qt.AlignRight|Qt.AlignVCenter)
+            sidebar.addLayout(row(btn,num))
+            self.rows[key]=btn,num
+        sidebar.addSpacing(4)
+        self.description=label('選擇檔案後，自動檢查網格並標出異常位置。','muted')
+        self.description.setWordWrap(True)
+        self.description.setMinimumHeight(48)
+        sidebar.addWidget(self.description)
+        sidebar.addStretch()
+        self.copy_btn=button('複製檢查結果',self.copy_report)
+        sidebar.addWidget(self.copy_btn)
+        self.status=label('本機檢查  ·  原始檔唯讀  ·  支援二進位與 ASCII STL','muted')
+        self.status.setWordWrap(True)
+        layout.addWidget(self.status)
+        self.clear_ui()
+
+    def choose(self):
+        files,_=QFileDialog.getOpenFileNames(self,'選擇 STL 檔案','','STL (*.stl *.STL)')
+        if files:
+            self.enqueue(files)
+
+    def dragEnterEvent(self,event):
+        if any(u.isLocalFile() and u.toLocalFile().lower().endswith('.stl') for u in event.mimeData().urls()):
+            event.acceptProposedAction()
+
+    def dropEvent(self,event):
+        self.enqueue([u.toLocalFile() for u in event.mimeData().urls() if u.isLocalFile()])
+        event.acceptProposedAction()
+
+    def enqueue(self,files):
+        indices=[]
+        for raw in files:
+            p=Path(raw).absolute()
+            if p.suffix.lower()!='.stl' or not p.is_file():
+                continue
+            if p not in self.paths:
+                self.paths.append(p)
+                self.selector.addItem(p.name)
+                self.selector.setItemData(len(self.paths)-1,str(p),Qt.ToolTipRole)
+            i=self.paths.index(p)
+            if i not in indices:
+                indices.append(i)
+                self.schedule(i)
+        if not indices:
+            self.status.setText('請選取可讀取的 .stl 檔。')
+            return
+        self.selector.setCurrentIndex(indices[0])
+        self.display()
+        self.start_next()
+
+    def schedule(self,i):
+        if i in self.queue or (self.proc is not None and self.running==i):
+            return
+        previous=self.finished.pop(i,None)
+        if previous and previous[0]:
+            Path(previous[0]).unlink(missing_ok=True)
+        self.queue.append(i)
+        self.selector.setItemText(i,'等待  ·  '+self.paths[i].name)
+
+    def reload(self):
+        i=self.selector.currentIndex()
+        if i>=0:
+            self.schedule(i)
+            self.display()
+            self.start_next()
+
+    def start_next(self):
+        if self.proc is not None:
+            return
+        if not self.queue:
+            self.progress.setValue(100)
+            self.status.setText('檢查結束  ·  可繼續拖入 STL，或從上方選單切換檔案。')
+            return
+        self.running=i=self.queue.pop(0)
+        self.serial+=1
+        self.output=str(Path(self.temp.name)/f'{self.serial}.npz')
+        self.selector.setItemText(i,'檢查中  ·  '+self.paths[i].name)
+        self.progress.setValue(1)
+        self.status.setText(f'正在檢查 {self.paths[i].name}   ·   排隊 {len(self.queue)} 件')
+        self.proc=QProcess(self)
+        self.proc.readyReadStandardOutput.connect(self.read_progress)
+        self.proc.finished.connect(self.completed)
+        self.proc.errorOccurred.connect(self.failed_start)
+        self.proc.start(sys.executable,['-I','-B','-X','utf8',str(APP),'--worker',str(self.paths[i]),self.output])
+
+    def read_progress(self):
+        if self.proc is None:
+            return
+        for line in bytes(self.proc.readAllStandardOutput()).splitlines():
+            if line.isdigit():
+                self.progress.setValue(int(line))
+
+    def failed_start(self,error):
+        if error == QProcess.FailedToStart:
+            self.completed(-1)
+
+    def completed(self,code):
+        if not self.proc:
+            return
+        i=self.running
+        self.proc.deleteLater()
+        self.proc=None
+        err=Path(self.output+'.error')
+        if code or not Path(self.output).exists():
+            message=err.read_text(encoding='utf8') if err.exists() else '檢查程序未完成，請確認檔案大小及可用記憶體。'
+            self.finished[i]=(None,message)
+            prefix='失敗'
+        else:
+            with np.load(self.output,allow_pickle=False) as d:
+                prefix=self.result(d)[0]
+            self.finished[i]=(self.output,'')
+        self.selector.setItemText(i,prefix+'  ·  '+self.paths[i].name)
+        if self.selector.currentIndex()==i:
+            self.display()
+        QTimer.singleShot(0,self.start_next)
+
+    @staticmethod
+    def result(data):
+        if any(len(data[k]) for k in CHECKS if k not in ADVISORY):
+            return '網格異常','#ff797e'
+        if not data['complete']:
+            return '自相交未查完','#ffbd61'
+        if len(data['reversed']) or data['shells']>1:
+            return '多殼或方向待確認','#ffbd61'
+        return '單一封閉實體','#77d588'
+
+    def clear_ui(self):
+        self.deck.setCurrentIndex(0)
+        self.data=None
+        for v in self.views:
+            v.set_data(None,[])
+        self.verdict.setStyleSheet('')
+        self.dims.setText('尺寸  —')
+        self.stats.setText('三角面  —')
+        for b,n in self.rows.values():
+            b.setChecked(False)
+            b.setEnabled(False)
+            n.setText('—')
+            n.setStyleSheet('')
+        self.copy_btn.setEnabled(False)
+
+    def display(self,*args):
+        i=self.selector.currentIndex()
+        if i<0:
+            return
+        path,message=self.finished.get(i,(None,''))
+        self.reload_btn.setEnabled(i in self.finished)
+        if not path:
+            self.clear_ui()
+            self.drop_title.setText('無法檢查' if message else '正在檢查網格…')
+            self.drop_note.setText(message or self.paths[i].name)
+            self.verdict.setText('未完成' if message else '等待結果')
+            self.description.setText('可重新選取檔案。' if message else '完成後會自動顯示標記。')
+            return
+        with np.load(path,allow_pickle=False) as archive:
+            self.data=d={k:archive[k] for k in archive.files}
+        self.deck.setCurrentIndex(1)
+        self.copy_btn.setEnabled(True)
+        title,color=self.result(d)
+        self.verdict.setText(title)
+        self.verdict.setStyleSheet('color:'+color+';font-weight:bold;font-size:18px;')
+        dims=' × '.join(f'{n:.2f}' for n in np.ptp(d['vertices'],axis=0))
+        self.dims.setText(dims+' mm')
+        self.stats.setText(f"{len(d['faces']):,} 個三角面   ·   {int(d['shells']):,} 個殼體")
+        for k,(b,n) in self.rows.items():
+            total=len(d[k])
+            n.setText(f'{total:,}' if k!='intersect' or d['complete'] else '未完成')
+            if n.text()=='未完成':
+                color='#ffbd61'
+            elif not total:
+                color='#81c88a'
+            else:
+                color='#ffb465' if k in ADVISORY else '#ff797e'
+            n.setStyleSheet(f'color:{color};font-weight:600;')
+            b.setEnabled(bool(total))
+        self.active_key=None
+        self.filter(None)
+
+    def filter(self,key):
+        if self.data is None:
+            return
+        self.active_key=None if self.active_key==key else key
+        for name,(b,n) in self.rows.items():
+            b.setChecked(name==self.active_key)
+        keys=[self.active_key] if self.active_key else [k for k in reversed(CHECKS) if len(self.data[k])]
+        if self.active_key:
+            msg=CHECKS[self.active_key][2]+' 再點一次顯示全部。'
+        elif not self.data['complete']:
+            msg='候選面對過多，未完成自相交檢查。其餘項目已完成。'
+        elif any(k not in ADVISORY for k in keys):
+            msg='點選有數量的項目篩選，按「下一處」放大定位。'
+        elif len(self.data['reversed']) or self.data['shells']>1:
+            msg='包含多個殼體或反向殼，請確認是否為預期的零件或內腔。'
+        elif keys:
+            msg='細長面可能來自曲面或平面分割。按「下一處」放大定位。'
+        else:
+            msg='本次網格檢查未發現異常。'
+        self.description.setText(msg)
+        self.focus_index=-1
+        self.position.setText('')
+        self.prev.setEnabled(bool(keys))
+        self.next.setEnabled(bool(keys))
+        self.focus_key=keys[-1] if keys else None
+        for view in self.views:
+            view.set_data(self.data,keys)
+
+    def focus_issue(self,step):
+        if not self.focus_key:
+            return
+        if not self.active_key:
+            self.filter(self.focus_key)
+        groups=marks_for(self.data,self.focus_key)
+        start=0 if self.focus_index<0 and step<0 else self.focus_index
+        self.focus_index=(start+step)%len(groups)
+        self.position.setText(f'{self.focus_index+1}/{len(groups)}')
+        for v in self.views:
+            v.focus=groups[self.focus_index]
+            v.highlight=v.focus
+            v.refresh()
+
+    def reset(self):
+        self.position.setText('')
+        self.focus_index=-1
+        for v in self.views:
+            v.focus=None
+            v.highlight=None
+            v.reset()
+
+    def toggle_wire(self,on):
+        for v in self.views:
+            v.wire=on
+            v.refresh()
+
+    def change_view(self,*args):
+        mode=self.mode.currentIndex()
+        for i,box in enumerate(self.boxes):
+            box.setVisible(i in [(0,1),(2,),(1,),(0,),(3,)][mode])
+        self.help.setText(('左鍵旋轉，右鍵平移' if mode==1 else '拖曳平移')+'   ·   滾輪縮放   ·   雙擊回到全圖')
+
+    def copy_report(self):
+        if self.data is None:
+            return
+        lines=[self.paths[self.selector.currentIndex()].name,self.verdict.text(),self.dims.text(), self.stats.text()]
+        for key,(btn,num) in self.rows.items():
+            lines.append(btn.text()+'  '+num.text())
+        lines.append('尺寸以 mm 解讀。極細長面採最長邊／對應高度 > 1000。')
+        QApplication.clipboard().setText('\n'.join(lines))
+        self.status.setText('已複製檢查結果。')
+
+    def closeEvent(self,event):
+        if self.proc:
+            self.queue.clear()
+            self.proc.blockSignals(True)
+            self.proc.kill()
+            self.proc.waitForFinished(3000)
+            self.proc=None
+        self.temp.cleanup()
+        event.accept()
+
+
+def main():
+    app=QApplication(sys.argv[:1])
+    app.setStyle('Fusion')
+    app.setStyleSheet(STYLE)
+    win=Window()
+    win.show()
+    if sys.argv[1:]:
+        win.enqueue(sys.argv[1:])
+    return app.exec()
+
+
+if __name__=='__main__':
+    sys.exit(main())

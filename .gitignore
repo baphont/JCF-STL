@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.py[cod]
+*.exe
+*.npz
+*.[sS][tT][lL]
+*.3mf
+.env
+.idea/
+.vscode/
