@@ -6,7 +6,9 @@
 
 **[Download JCF-STL.exe · Windows 下載 ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.0
 
-Requires Python with the listed dependencies. See [setup](#try-it) for first use.  \n輕量啟動器需要相容的 Python 環境，首次使用請看[繁中設定說明](README.zh-TW.md)。
+Requires Python with the listed dependencies. See [setup](#try-it) for first use.
+
+輕量啟動器需要相容的 Python 環境，首次使用請看[繁中設定說明](README.zh-TW.md)。
 
 [繁體中文使用說明](README.zh-TW.md) · [Release notes & SHA-256](https://github.com/baphont/JCF-STL/releases) · [Support the author / 支持作者](https://linktr.ee/tori.kira) · [Credits](CREDITS.md)
 
