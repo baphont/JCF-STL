@@ -1,6 +1,10 @@
 # JCF-STL
 
-[English](README.md) · [Windows 下載](https://github.com/baphont/JCF-STL/releases) · [參考來源與相依套件](CREDITS.md) · [支持作者](https://linktr.ee/tori.kira)
+**[下載 JCF-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.0
+
+這是輕量啟動器，需搭配已安裝相依套件的 Python 環境。若尚未設定，請先看下方的「原始碼執行與建置」。
+
+[English](README.md) · [版本紀錄與 SHA-256](https://github.com/baphont/JCF-STL/releases) · [參考來源與相依套件](CREDITS.md) · [支持作者](https://linktr.ee/tori.kira)
 
 ![示範齒輪的兩個缺口，紅線共標出 24 條開放邊](docs/preview.png)
 
