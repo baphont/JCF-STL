@@ -4,7 +4,11 @@
 
 **切片前先看缺口在哪裡。** 一次拖入多個 STL，從正視、俯視和旋轉線框逐處查看異常。全程在本機檢查，保留原檔。
 
-[繁體中文使用說明](README.zh-TW.md) · [Windows releases](https://github.com/baphont/JCF-STL/releases) · [Support the author / 支持作者](https://linktr.ee/tori.kira) · [Credits](CREDITS.md)
+**[Download JCF-STL.exe · Windows 下載 ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.0
+
+Requires Python with the listed dependencies. See [setup](#try-it) for first use.  \n輕量啟動器需要相容的 Python 環境，首次使用請看[繁中設定說明](README.zh-TW.md)。
+
+[繁體中文使用說明](README.zh-TW.md) · [Release notes & SHA-256](https://github.com/baphont/JCF-STL/releases) · [Support the author / 支持作者](https://linktr.ee/tori.kira) · [Credits](CREDITS.md)
 
 ![JCF-STL showing the 24 boundary edges of two openings in a generated gear, seen from the front and top](docs/preview.png)
 
