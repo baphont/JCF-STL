@@ -1,22 +1,24 @@
-# JCF-STL
+# JCW-STL｜STL 3D 模型檢測工具
 
-**[下載 JCF-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.1
+[JC.WORK](https://link.jc-factory.net/) 開發的桌面工具，原名 JCF-STL。
 
-SHA-256 `5829328b22d4b3285beaa74f6ec28d3846297fa191af8e97019d4a1ee533ea9a`
+**[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.2
+
+SHA-256 `a550fb42df2e6ad4506ce4d0bd6b37d519fc997580a2ab7ae2f6cc9d94f43e26`
 
 這是輕量啟動器，需搭配已安裝相依套件的 Python 環境。若尚未設定，請先看下方的「原始碼執行與建置」。
 
-[English](README.md) · [版本紀錄與 SHA-256](https://github.com/baphont/JCF-STL/releases) · [參考來源與相依套件](CREDITS.md) · [支持作者](https://link.jc-factory.net/)
+[English](README.md) · [版本紀錄與 SHA-256](https://github.com/baphont/JCW-STL/releases) · [參考來源與相依套件](CREDITS.md) · [支持作者](https://link.jc-factory.net/)
 
 ![示範齒輪的兩個缺口，紅線共標出 24 條開放邊](docs/preview.png)
 
 想重現上圖，可在原始碼資料夾執行 `python demo.py`，將產生的 `demo-gear.stl` 拖入視窗。這顆齒輪刻意保留兩個缺口，讓你看出開放邊數與破洞數的差別。
 
-本機 STL 網格檢查工具。可一次拖入多個 STL，依序檢查並在視窗內標記位置。作者連結 [Tori Kira](https://link.jc-factory.net/)。
+本機 STL 網格檢查工具。可一次拖入多個 STL，依序檢查並在視窗內標記位置。作者連結 [JC.WORK](https://link.jc-factory.net/)。
 
 ## Windows 使用方法
 
-直接打開 JCF-STL.exe，或把 STL 拖到執行檔上。這個輕量版內含程式碼，使用現有 Python 環境。它會依序查找 JCF_STL_PYTHON 指向的執行檔、同層 .venv 的 pythonw.exe，以及標準安裝路徑下 FreeCAD 1.1 的 pythonw.exe。檢查不需網路，只有主動點 品牌頁 才開啟外部網頁。
+直接打開 JCW-STL.exe，或把 STL 拖到執行檔上。這個輕量版內含程式碼，使用現有 Python 環境。它會依序查找 `JCW_STL_PYTHON`、舊版 `JCF_STL_PYTHON` 指向的執行檔、同層 .venv 的 pythonw.exe，以及標準安裝路徑下 FreeCAD 1.1 的 pythonw.exe。檢查不需網路，只有主動點 品牌頁 才開啟外部網頁。
 
 在雙視圖中拖曳可平移，滾輪縮放，雙擊還原。切換到「3D 旋轉」後按住左鍵旋轉，右鍵平移。預覽為透視背面和內壁的正交網格投影。點選非零的檢查項目可篩選，再按「下一處」定位。紫色圈標出目前目標。上方選單可切換檔案。「重新檢查」重新讀取原檔。「複製檢查結果」複製文字報告。
 
@@ -40,4 +42,4 @@ python -m venv .venv
 .\.venv\Scripts\python.exe build.py
 ```
 
-build.py 使用 Windows .NET Framework 4 的 csc.exe 編譯啟動程式並附加 Python zipapp，產生 JCF-STL.exe。Launcher.cs 負責 Windows 拖入檔名及尋找執行環境。__main__.py 管理介面與獨立檢查程序，inspect_stl.py 提供幾何檢查，viewer.py 繪製投影。原始碼採 MIT 授權，相依套件各依其授權條款。
+build.py 使用 Windows .NET Framework 4 的 csc.exe 編譯啟動程式並附加 Python zipapp，產生 JCW-STL.exe。Launcher.cs 負責 Windows 拖入檔名及尋找執行環境。__main__.py 管理介面與獨立檢查程序，inspect_stl.py 提供幾何檢查，viewer.py 繪製投影。原始碼採 MIT 授權，相依套件各依其授權條款。

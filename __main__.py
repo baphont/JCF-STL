@@ -1,4 +1,4 @@
-"""JCF-STL desktop entry point, and the isolated analyzer subprocess."""
+"""JCW-STL desktop entry point, and the isolated analyzer subprocess."""
 import sys
 from pathlib import Path
 import tempfile
@@ -102,12 +102,12 @@ def button(text,action,style=''):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('JCF-STL 1.0.1  |  STL 網格檢查')
+        self.setWindowTitle('JCW-STL 1.0.2  |  STL 網格檢查')
         self.setWindowIcon(brand_icon())
         self.resize(1200,760)
         self.setMinimumSize(950,650)
         self.setAcceptDrops(True)
-        self.temp=tempfile.TemporaryDirectory(prefix='JCF-STL-')
+        self.temp=tempfile.TemporaryDirectory(prefix='JCW-STL-')
         self.paths=[]
         self.queue=[]
         self.finished={}
@@ -123,11 +123,11 @@ class Window(QMainWindow):
         layout.setSpacing(12)
         logo=label()
         logo.setPixmap(brand_pixmap(34))
-        link=QLabel(f'<a href="{BRAND_URL}" style="color:#65c671;text-decoration:none;font-weight:600">支持作者 · link.jc-factory.net  ↗</a>')
+        link=QLabel(f'<a href="{BRAND_URL}" style="color:#65c671;text-decoration:none;font-weight:600">JC.WORK · 支持作者  ↗</a>')
         link.setOpenExternalLinks(True)
         self.picker=button('選擇 STL',self.choose,'primary')
         self.picker.setShortcut('Ctrl+O')
-        layout.addLayout(row(logo,label('JCF-STL','brand'),label('  網格檢查','muted'),None,link))
+        layout.addLayout(row(logo,label('JCW-STL','brand'),label('  網格檢查','muted'),None,link))
         self.selector=QComboBox()
         self.selector.setMinimumWidth(160)
         self.selector.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Fixed)
@@ -158,7 +158,7 @@ class Window(QMainWindow):
         self.drop_title.setWordWrap(True)
         dropbox.addSpacing(12)
         dropbox.addWidget(self.drop_title)
-        self.drop_note=label('放開即開始檢查，也可將檔案拖到 JCF-STL.exe。','muted')
+        self.drop_note=label('放開即開始檢查，也可將檔案拖到 JCW-STL.exe。','muted')
         self.drop_note.setWordWrap(True)
         self.drop_note.setAlignment(Qt.AlignCenter)
         dropbox.addWidget(self.drop_note)

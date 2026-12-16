@@ -12,7 +12,7 @@ def build():
     root = Path(__file__).resolve().parent
     compiler = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     with tempfile.TemporaryDirectory(dir=root) as tmp:
-        exe = Path(tmp) / "JCF-STL.exe"
+        exe = Path(tmp) / "JCW-STL.exe"
         icon=Path(tmp)/'jc-display.ico'
         with Image.open(root/'jc-display.png') as artwork:
             artwork.convert('RGBA').save(icon,sizes=[(s,s) for s in (16,24,32,48,64,96,128,256)])
@@ -25,7 +25,7 @@ def build():
         with zipfile.ZipFile(exe) as app:
             if app.testzip():
                 raise ValueError("Embedded source verification failed")
-        exe.replace(root/"JCF-STL.exe")
+        exe.replace(root/"JCW-STL.exe")
 
 
 if __name__ == "__main__":

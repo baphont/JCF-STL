@@ -2,7 +2,7 @@
 
 ## Interface / 介面設計
 
-The author’s [Vi-REW](https://github.com/baphont/Vi-REW) and [Vi-Loop](https://github.com/baphont/Vi-Loop) informed the dark palette, green controls, drag-and-drop interaction and author link. JCF-STL is a separate mesh inspection project.
+The author’s [Vi-REW](https://github.com/baphont/Vi-REW) and [Vi-Loop](https://github.com/baphont/Vi-Loop) informed the dark palette, green controls, drag-and-drop interaction and author link. JCW-STL is a separate mesh inspection project.
 
 介面沿用作者既有工具的深色配色、綠色操作按鈕、拖放方式及 品牌頁 入口。示範圖由本專案的 [demo.py](demo.py) 產生測試網格，再由程式實際檢查並截圖。
 
@@ -18,7 +18,7 @@ These tools were reviewed for comparison after the first prototype. They are not
 
 ## Runtime libraries / 執行環境
 
-JCF-STL's [MIT license](LICENSE) covers the project code. These separately installed packages retain their own licenses. 相依套件各自遵循原授權，啟動器未打包這些套件。
+JCW-STL's [MIT license](LICENSE) covers the project code. These separately installed packages retain their own licenses. 相依套件各自遵循原授權，啟動器未打包這些套件。
 
 | Library | Role | License information |
 | --- | --- | --- |

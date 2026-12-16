@@ -1,20 +1,22 @@
-# JCF-STL
+# JCW-STL · STL Mesh Inspector
+
+A desktop tool by [JC.WORK](https://link.jc-factory.net/), formerly called JCF-STL.
 
 **Find the gap before you slice.** Drag STL files into a local desktop inspector and step through suspicious geometry in two projections or a rotatable wireframe.
 
 **切片前先看缺口在哪裡。** 一次拖入多個 STL，從正視、俯視和旋轉線框逐處查看異常。全程在本機檢查，保留原檔。
 
-**[Download JCF-STL.exe · Windows 下載 ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.1
+**[Download JCW-STL.exe · Windows 下載 ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.2
 
-SHA-256 `5829328b22d4b3285beaa74f6ec28d3846297fa191af8e97019d4a1ee533ea9a`
+SHA-256 `a550fb42df2e6ad4506ce4d0bd6b37d519fc997580a2ab7ae2f6cc9d94f43e26`
 
 Requires Python with the listed dependencies. See [setup](#try-it) for first use.
 
 輕量啟動器需要相容的 Python 環境，首次使用請看[繁中設定說明](README.zh-TW.md)。
 
-[繁體中文使用說明](README.zh-TW.md) · [Release notes & SHA-256](https://github.com/baphont/JCF-STL/releases) · [Support the author / 支持作者](https://link.jc-factory.net/) · [Credits](CREDITS.md)
+[繁體中文使用說明](README.zh-TW.md) · [Release notes & SHA-256](https://github.com/baphont/JCW-STL/releases) · [Support the author / 支持作者](https://link.jc-factory.net/) · [Credits](CREDITS.md)
 
-![JCF-STL showing the 24 boundary edges of two openings in a generated gear, seen from the front and top](docs/preview.png)
+![JCW-STL showing the 24 boundary edges of two openings in a generated gear, seen from the front and top](docs/preview.png)
 
 The sample has **two missing patches and 24 open edges**. An edge count alone cannot tell you how many holes to fix. The two views show which part of the rim needs attention.
 
@@ -47,10 +49,10 @@ Coordinates are interpreted as mm. Only exactly coincident vertices are merged. 
 .\.venv\Scripts\python.exe build.py
 ```
 
-The Windows build uses the 64-bit .NET Framework 4 C# compiler. Set `JCF_STL_PYTHON` to the full path of a compatible `pythonw.exe`, or place the launcher next to the configured `.venv` directory.
+The Windows build uses the 64-bit .NET Framework 4 C# compiler. Set `JCW_STL_PYTHON` (legacy `JCF_STL_PYTHON` also works) to the full path of a compatible `pythonw.exe`, or place the launcher next to the configured `.venv` directory.
 
 ## Contribute
 
-A star helps other makers find the project. [Report a problem](https://github.com/baphont/JCF-STL/issues) with the version, expected result and a minimal model you can share publicly. Please keep customer designs private.
+A star helps other makers find the project. [Report a problem](https://github.com/baphont/JCW-STL/issues) with the version, expected result and a minimal model you can share publicly. Please keep customer designs private.
 
-[MIT](LICENSE) · J.C. work · [References and dependency licenses](CREDITS.md)
+[MIT](LICENSE) · JC.WORK · [References and dependency licenses](CREDITS.md)
