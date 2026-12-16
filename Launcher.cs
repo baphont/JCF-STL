@@ -8,7 +8,7 @@ using System.Linq;
 [assembly: AssemblyTitle("JCF-STL")]
 [assembly: AssemblyProduct("JCF-STL")]
 [assembly: AssemblyCompany("J.C. work")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 internal static class Launcher
 {

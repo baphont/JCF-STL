@@ -4,7 +4,7 @@
 
 The author’s [Vi-REW](https://github.com/baphont/Vi-REW) and [Vi-Loop](https://github.com/baphont/Vi-Loop) informed the dark palette, green controls, drag-and-drop interaction and author link. JCF-STL is a separate mesh inspection project.
 
-介面沿用作者既有工具的深色配色、綠色操作按鈕、拖放方式及 Linktree 入口。示範圖由本專案的 [demo.py](demo.py) 產生測試網格，再由程式實際檢查並截圖。
+介面沿用作者既有工具的深色配色、綠色操作按鈕、拖放方式及 品牌頁 入口。示範圖由本專案的 [demo.py](demo.py) 產生測試網格，再由程式實際檢查並截圖。
 
 ## Related tools / 同類工具比較
 

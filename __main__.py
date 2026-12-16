@@ -27,7 +27,7 @@ if len(sys.argv) == 4 and sys.argv[1] == '--worker':
     sys.exit(worker(sys.argv[2], sys.argv[3]))
 
 from PySide6.QtCore import QProcess, Qt, QTimer
-from PySide6.QtGui import QIcon, QColor, QPainter, QPixmap, QPen
+from jc_brand import BRAND_URL, brand_icon, brand_pixmap
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel, QPushButton,
     QComboBox, QCheckBox, QProgressBar, QFileDialog, QVBoxLayout, QHBoxLayout,
     QFrame, QSizePolicy, QStackedWidget)
@@ -99,29 +99,11 @@ def button(text,action,style=''):
     return w
 
 
-def cube_icon(size):
-    canvas=QPixmap(size,size)
-    canvas.fill(Qt.transparent)
-    p=QPainter(canvas)
-    p.setRenderHint(QPainter.Antialiasing)
-    p.scale(size/64,size/64)
-    p.setPen(Qt.NoPen)
-    p.setBrush(QColor('#24652f'))
-    p.drawRoundedRect(0,0,64,64,14,14)
-    p.setPen(QPen(QColor('#dcffe2'),2.6))
-    for path in [[(32,8),(54,20),(54,44),(32,56),(10,44),(10,20),(32,8)],
-                 [(10,20),(32,32),(54,20)],[(32,32),(32,56)],[(10,20),(32,56),(54,20)]]:
-        for a,b in zip(path,path[1:]):
-            p.drawLine(*a,*b)
-    p.end()
-    return canvas
-
-
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('JCF-STL 1.0  |  STL 網格檢查')
-        self.setWindowIcon(QIcon(cube_icon(96)))
+        self.setWindowTitle('JCF-STL 1.0.1  |  STL 網格檢查')
+        self.setWindowIcon(brand_icon())
         self.resize(1200,760)
         self.setMinimumSize(950,650)
         self.setAcceptDrops(True)
@@ -140,8 +122,8 @@ class Window(QMainWindow):
         layout.setContentsMargins(18,15,18,12)
         layout.setSpacing(12)
         logo=label()
-        logo.setPixmap(cube_icon(34))
-        link=QLabel('<a href="https://linktr.ee/tori.kira" style="color:#65c671;text-decoration:none;font-weight:600">支持作者 · linktr.ee/tori.kira  ↗</a>')
+        logo.setPixmap(brand_pixmap(34))
+        link=QLabel(f'<a href="{BRAND_URL}" style="color:#65c671;text-decoration:none;font-weight:600">支持作者 · link.jc-factory.net  ↗</a>')
         link.setOpenExternalLinks(True)
         self.picker=button('選擇 STL',self.choose,'primary')
         self.picker.setShortcut('Ctrl+O')
@@ -169,7 +151,7 @@ class Window(QMainWindow):
         dropbox=QVBoxLayout(self.drop)
         dropbox.addStretch()
         self.drop_icon=label()
-        self.drop_icon.setPixmap(cube_icon(68))
+        self.drop_icon.setPixmap(brand_pixmap(68))
         dropbox.addWidget(self.drop_icon,0,Qt.AlignHCenter)
         self.drop_title=label('把 STL 拖到這裡','dropTitle')
         self.drop_title.setAlignment(Qt.AlignCenter)
