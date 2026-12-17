@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
@@ -8,7 +8,7 @@ using System.Linq;
 [assembly: AssemblyTitle("JCW-STL")]
 [assembly: AssemblyProduct("JCW-STL")]
 [assembly: AssemblyCompany("JC.WORK")]
-[assembly: AssemblyVersion("1.0.3.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 
 internal static class Launcher
 {

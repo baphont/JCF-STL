@@ -123,11 +123,9 @@ class Window(QMainWindow):
         layout.setSpacing(12)
         logo=label()
         logo.setPixmap(brand_pixmap(34))
-        link=QLabel(f'<a href="{BRAND_URL}" style="color:#65c671;text-decoration:none;font-weight:600">JC.WORK · 支持作者  ↗</a>')
-        link.setOpenExternalLinks(True)
         self.picker=button('選擇 STL',self.choose,'primary')
         self.picker.setShortcut('Ctrl+O')
-        layout.addLayout(row(logo,label('JCW-STL','brand'),label('  網格檢查','muted'),None,link))
+        layout.addLayout(row(logo,label('JCW-STL','brand'),label('  網格檢查','muted'),None))
         self.selector=QComboBox()
         self.selector.setMinimumWidth(160)
         self.selector.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Fixed)
@@ -240,6 +238,8 @@ class Window(QMainWindow):
         self.status=label('本機檢查  ·  原始檔唯讀  ·  支援二進位與 ASCII STL','muted')
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
+        from jc_theme import install
+        install(self,"JCW-STL")
         self.clear_ui()
 
     def choose(self):
@@ -385,6 +385,7 @@ class Window(QMainWindow):
         self.deck.setCurrentIndex(1)
         self.copy_btn.setEnabled(True)
         title,color=self.result(d)
+        if self.teaLight.isChecked():color={'#ff797e':'#AD2431','#81c88a':'#23643B','#ffbd61':'#8D4803'}.get(color,color)
         self.verdict.setText(title)
         self.verdict.setStyleSheet('color:'+color+';font-weight:bold;font-size:18px;')
         dims=' × '.join(f'{n:.2f}' for n in np.ptp(d['vertices'],axis=0))
@@ -399,6 +400,7 @@ class Window(QMainWindow):
                 color='#81c88a'
             else:
                 color='#ffb465' if k in ADVISORY else '#ff797e'
+            if self.teaLight.isChecked():color={'#ff797e':'#AD2431','#81c88a':'#23643B','#ffb465':'#8D4500'}.get(color,color)
             n.setStyleSheet(f'color:{color};font-weight:600;')
             b.setEnabled(bool(total))
         self.active_key=None

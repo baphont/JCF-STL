@@ -6,15 +6,21 @@ STL 3D 模型檢測工具
 
 [JC.WORK](https://link.jc-factory.net/) 開發的桌面工具，原名 JCF-STL。
 
-**[下載 JCW-STL.exe（Windows） ↗](https://github.com/baphont/JCW-STL/releases/download/v1.0.3/JCW-STL.exe)** · GitHub Releases · v1.0.3
+**[下載 JCW-STL.exe（Windows） ↗](https://github.com/baphont/JCW-STL/raw/refs/heads/main/downloads/JCW-STL.exe)** · v1.1.1
 
-SHA-256 `b415e6b5c8b3776d8b4a106921766114fe215b419fd985dc45fccf0ff2c0699f`
+SHA-256 `b07b5181d25c74aa4b77d7673d172787e3e6f49c4622ce6edf179cce62f5e0c0`
 
 這是輕量啟動器，需搭配已安裝相依套件的 Python 環境。若尚未設定，請先看下方的「原始碼執行與建置」。
 
 [English](README.md) · [版本紀錄與 SHA-256](https://github.com/baphont/JCW-STL/releases) · [參考來源與相依套件](CREDITS.md) · [支持作者](https://link.jc-factory.net/)
 
-![示範齒輪的兩個缺口，紅線共標出 24 條開放邊](docs/preview.png)
+## 無標題列介面
+
+拖曳頂端空白處移動視窗，雙擊可最大化或還原。右鍵開啟視窗選單，按右上角 × 關閉。左下角可切換配色。
+
+| 深色 · 原配色 | 淺色 · 焙茶 |
+| --- | --- |
+| ![JCW-STL dark](docs/preview.png) | ![JCW-STL light](docs/preview-light.png) |
 
 想重現上圖，可在原始碼資料夾執行 `python demo.py`，將產生的 `demo-gear.stl` 拖入視窗。這顆齒輪刻意保留兩個缺口，讓你看出開放邊數與破洞數的差別。
 

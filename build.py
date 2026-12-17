@@ -20,7 +20,7 @@ def build():
                         "/optimize+","/reference:System.Windows.Forms.dll",
                         "/win32icon:"+str(icon),"/out:"+str(exe),str(root/"Launcher.cs")],check=True)
         with zipfile.ZipFile(exe,"a",zipfile.ZIP_DEFLATED) as app:
-            for name in ("__main__.py","inspect_stl.py","viewer.py","LICENSE","jc_brand.py","jc-display.png"):
+            for name in ("jc_theme.py","__main__.py","inspect_stl.py","viewer.py","LICENSE","jc_brand.py","jc-display.png"):
                 app.write(root/name,name)
         with zipfile.ZipFile(exe) as app:
             if app.testzip():

@@ -10,9 +10,9 @@ A desktop tool by [JC.WORK](https://link.jc-factory.net/), formerly called JCF-S
 
 **切片前先看缺口在哪裡。** 一次拖入多個 STL，從正視、俯視和旋轉線框逐處查看異常。全程在本機檢查，保留原檔。
 
-**[Download JCW-STL.exe · Windows 下載 ↗](https://github.com/baphont/JCW-STL/releases/download/v1.0.3/JCW-STL.exe)** · GitHub Releases · v1.0.3
+**[Download JCW-STL.exe · Windows 下載 ↗](https://github.com/baphont/JCW-STL/raw/refs/heads/main/downloads/JCW-STL.exe)** · v1.1.1
 
-SHA-256 `b415e6b5c8b3776d8b4a106921766114fe215b419fd985dc45fccf0ff2c0699f`
+SHA-256 `b07b5181d25c74aa4b77d7673d172787e3e6f49c4622ce6edf179cce62f5e0c0`
 
 Requires Python with the listed dependencies. See [setup](#try-it) for first use.
 
@@ -20,7 +20,13 @@ Requires Python with the listed dependencies. See [setup](#try-it) for first use
 
 [繁體中文使用說明](README.zh-TW.md) · [Release notes & SHA-256](https://github.com/baphont/JCW-STL/releases) · [Support the author / 支持作者](https://link.jc-factory.net/) · [Credits](CREDITS.md)
 
-![JCW-STL showing the 24 boundary edges of two openings in a generated gear, seen from the front and top](docs/preview.png)
+## Frameless window
+
+Drag the top edge beside the name to move the window. Double-click the strip to maximize or restore. Right-click it for window controls. Select a theme in the footer.
+
+| Dark · Original | Light · Hojicha |
+| --- | --- |
+| ![JCW-STL dark](docs/preview.png) | ![JCW-STL light](docs/preview-light.png) |
 
 The sample has **two missing patches and 24 open edges**. An edge count alone cannot tell you how many holes to fix. The two views show which part of the rim needs attention.
 
