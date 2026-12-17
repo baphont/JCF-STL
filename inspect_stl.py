@@ -1,4 +1,5 @@
 """Read-only STL geometry checks. Coordinates are in model units (usually mm)."""
+from jc_i18n import msg as ui_text, tr
 import struct
 from pathlib import Path
 
@@ -15,16 +16,16 @@ THIN_LIMIT = 1000
 def read_stl(path):
     path = Path(path)
     if path.stat().st_size > 220_000_000:
-        raise ValueError("檔案超過 220 MB，請先降低網格密度。")
+        raise ValueError(ui_text('檔案超過 220 MB，請先降低網格密度。'))
     data = path.read_bytes()
     n = struct.unpack_from("<I", data, 80)[0] if len(data) >= 84 else 0
     if len(data) == 84 + 50*n:
         if n > LIMIT:
-            raise ValueError("三角面超過一百萬，請先降低網格密度。")
+            raise ValueError(ui_text('三角面超過一百萬，請先降低網格密度。'))
         tris = np.frombuffer(data, dtype=RECORD, offset=84)["points"].astype(np.float64)
     else:
         if b"\0" in data or not data.lstrip(b"\xef\xbb\xbf \t\r\n").lower().startswith(b"solid"):
-            raise ValueError("檔頭或檔案長度不符，請確認 STL 已完整匯出。")
+            raise ValueError(ui_text('檔頭或檔案長度不符，請確認 STL 已完整匯出。'))
         # Check the facet structure, not just the number of vertex lines.
         faces = []
         phase = "solid"
@@ -49,15 +50,15 @@ def read_stl(path):
             elif key == b"endfacet" and phase == "endfacet":
                 faces.append(points)
                 if len(faces) > LIMIT:
-                    raise ValueError("三角面超過一百萬，請先降低網格密度。")
+                    raise ValueError(ui_text('三角面超過一百萬，請先降低網格密度。'))
                 phase = "facet"
             else:
-                raise ValueError("ASCII STL 的三角面資料不完整。")
+                raise ValueError(ui_text('ASCII STL 的三角面資料不完整。'))
         if phase != "solid":
-            raise ValueError("ASCII STL 缺少結尾。")
+            raise ValueError(ui_text('ASCII STL 缺少結尾。'))
         tris = np.asarray(faces, dtype=float)
     if not len(tris) or not np.isfinite(tris).all() or np.abs(tris).max() > 1e12:
-        raise ValueError("網格為空或座標不合法。")
+        raise ValueError(ui_text('網格為空或座標不合法。'))
     return tris
 
 
