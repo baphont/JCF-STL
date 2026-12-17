@@ -10,9 +10,12 @@ The app follows your system display language. It supports Traditional Chinese (T
 
 This [JC.WORK](https://link.jc-factory.net/) desktop tool was formerly called JCF-STL. Drop one or more STL files into the window to locate mesh problems in two projections or a rotatable wireframe. Files stay local and the originals remain unchanged.
 
-**[Download JCW-STL.exe](https://github.com/baphont/JCW-STL/raw/refs/heads/main/downloads/JCW-STL.exe)** · v1.2.0 · [SHA-256](downloads/SHA256SUMS.txt)
+**[Download JCW-STL.exe](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.0 · [SHA-256](downloads/SHA256SUMS.txt)
 
-The launcher contains the app code. It needs an existing Python environment with the listed dependencies. See [Setup](#setup).
+> [!NOTE]
+> **The EXE takes longer to start the first time.** On first launch and after each update, the app extracts the required components to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those local files without extracting them again.
+>
+> The single-file Windows x64 EXE runs without a separate installation of Python or FreeCAD. Only follow the [Python setup instructions](#run-from-source) if you run from source.
 
 [Release history](https://github.com/baphont/JCW-STL/releases) · [Credits](CREDITS.md) · [Support the author](https://link.jc-factory.net/)
 
@@ -26,7 +29,7 @@ Drag the empty space at the top to move the window. Double-click there to maximi
 
 The demo gear has **two holes and 24 open edges**. A hole may have many edges, so the count alone cannot tell you how many holes need attention.
 
-## Setup
+## Run from source
 
 Use Python 3.11 or later. Open PowerShell in the extracted source folder and run these commands to create a virtual environment, generate the sample gear, and inspect it.
 
@@ -39,7 +42,7 @@ python -m venv .venv
 
 To start with an empty window, run `.\.venv\Scripts\python.exe .`. You can also start `JCW-STL.exe` directly or drop files onto it.
 
-The launcher checks `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use an environment variable, set it to the full path of a compatible Python executable.
+Older lightweight launchers that require an external Python installation check `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use one of these variables, set it to the full path of a compatible Python executable. The single-file v1.3.0 download needs none of these settings.
 
 ## Inspect a model
 
@@ -59,10 +62,11 @@ The launcher checks `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a si
 
 ```powershell
 .\.venv\Scripts\python.exe test_mesh.py
+.\.venv\Scripts\python.exe -m pip install "pyinstaller>=6,<7"
 .\.venv\Scripts\python.exe build.py
 ```
 
-The Windows build uses the 64-bit .NET Framework 4 C# compiler to build `Launcher.cs`, then appends the Python application. The entry point is `__main__.py`. Mesh checks and drawing live in `inspect_stl.py` and `viewer.py`.
+Run `build.py` to build the Windows executable. The entry point is `__main__.py`. Mesh checks and drawing live in `inspect_stl.py` and `viewer.py`.
 
 [Report an issue](https://github.com/baphont/JCW-STL/issues) with the version, expected result, and a minimal model you can share publicly. Keep customer designs private.
 

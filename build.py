@@ -1,32 +1,12 @@
-"""Build a Windows launcher with embedded editable Python sources. No installer."""
-import os
+"""Build the standalone Windows program with a reusable local runtime."""
 from pathlib import Path
-import subprocess
 import tempfile
-import zipfile
+from build_portable import build
+from package import pack, digest
 
-from PIL import Image
-
-
-def build():
-    root = Path(__file__).resolve().parent
-    compiler = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-    with tempfile.TemporaryDirectory(dir=root) as tmp:
-        exe = Path(tmp) / "JCW-STL.exe"
-        icon=Path(tmp)/'jc-display.ico'
-        with Image.open(root/'jc-display.png') as artwork:
-            artwork.convert('RGBA').save(icon,sizes=[(s,s) for s in (16,24,32,48,64,96,128,256)])
-        subprocess.run([str(compiler),"/nologo","/target:winexe","/codepage:65001",
-                        "/optimize+","/reference:System.Windows.Forms.dll",
-                        "/win32icon:"+str(icon),"/out:"+str(exe),str(root/"Launcher.cs")],check=True)
-        with zipfile.ZipFile(exe,"a",zipfile.ZIP_DEFLATED) as app:
-            for name in ("jc_theme.py","jc_i18n.py","__main__.py","inspect_stl.py","viewer.py","LICENSE","jc_brand.py","jc-display.png"):
-                app.write(root/name,name)
-        with zipfile.ZipFile(exe) as app:
-            if app.testzip():
-                raise ValueError("Embedded source verification failed")
-        exe.replace(root/"JCW-STL.exe")
-
-
-if __name__ == "__main__":
-    build()
+if __name__ == '__main__':
+    root=Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory(prefix='jcw-stl-') as temp:
+        build(Path(temp))
+        output=pack(Path(temp)/'JCW-STL',root/'dist',root/'jc-display.png','JCW-STL','1.3.0.0')
+        output.with_name('SHA256SUMS.txt').write_text(digest(output)+'  JCW-STL.exe\n',encoding='ascii')

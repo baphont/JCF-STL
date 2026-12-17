@@ -271,9 +271,15 @@ def install(window, key):
         from PySide6.QtCore import QTimer
         from PySide6.QtWidgets import QApplication
         def smoke():
+            if window.proc is not None or window.queue:
+                QTimer.singleShot(100, smoke)
+                return
             ok=bool(window.windowFlags() & Qt.FramelessWindowHint) and window.workClose.isVisible() and not brand.icon().isNull() and window.windowTitle().endswith("｜JC.WORK")
             for choice,mode in ((light,"light"),(dark,"dark")):
                 choice.click()
                 ok=ok and (mode!="dark" or window.styleSheet()==original) and choice.isChecked() and bar.property("mode")==mode and not brand.icon().isNull()
+            if window.paths:
+                ok = ok and window.data is not None and all(path for path, _ in window.finished.values())
+            window.close()
             QApplication.exit(0 if ok else 7)
         QTimer.singleShot(100,smoke)

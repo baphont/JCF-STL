@@ -1,9 +1,11 @@
 """JCW-STL desktop entry point, and the isolated analyzer subprocess."""
 from jc_i18n import msg as ui_text, tr
+import os
 import sys
 from pathlib import Path
 import tempfile
 
+FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.argv[0]).resolve()
 if APP.name == '__main__.py':
     APP = APP.parent
@@ -14,7 +16,10 @@ def worker(source, output):
         import numpy as np
         from inspect_stl import inspect
         def report(value):
-            if sys.stdout:
+            if FROZEN:
+                # A windowed build has no stdout, even when launched by QProcess.
+                Path(output + '.progress').write_text(str(value), encoding='ascii')
+            elif sys.stdout:
                 print(value, flush=True)
         data = inspect(source, report)
         np.savez(output, **data)
@@ -115,6 +120,8 @@ class Window(QMainWindow):
         self.data=None
         self.serial=0
         self.proc=None
+        self.progress_timer = QTimer(self)
+        self.progress_timer.timeout.connect(self.read_progress)
         self.active_key=None
         self.focus_index=-1
         root=QWidget(objectName='root')
@@ -307,13 +314,27 @@ class Window(QMainWindow):
         self.progress.setValue(1)
         self.status.setText(ui_text('正在檢查 {}   ·   排隊 {} 件').format(f'{self.paths[i].name}', f'{len(self.queue)}'))
         self.proc=QProcess(self)
-        self.proc.readyReadStandardOutput.connect(self.read_progress)
+        if FROZEN:
+            self.progress_timer.start(100)
+        else:
+            self.proc.readyReadStandardOutput.connect(self.read_progress)
         self.proc.finished.connect(self.completed)
         self.proc.errorOccurred.connect(self.failed_start)
-        self.proc.start(sys.executable,['-I','-B','-X','utf8',str(APP),'--worker',str(self.paths[i]),self.output])
+        args = ['--worker', str(self.paths[i]), self.output]
+        if not FROZEN:
+            args = ['-I', '-B', '-X', 'utf8', str(APP)] + args
+        self.proc.start(sys.executable, args)
 
     def read_progress(self):
         if self.proc is None:
+            return
+        if FROZEN:
+            try:
+                value = Path(self.output + '.progress').read_text(encoding='ascii')
+            except OSError:
+                return
+            if value.isdigit():
+                self.progress.setValue(int(value))
             return
         for line in bytes(self.proc.readAllStandardOutput()).splitlines():
             if line.isdigit():
@@ -326,6 +347,8 @@ class Window(QMainWindow):
     def completed(self,code):
         if not self.proc:
             return
+        self.progress_timer.stop()
+        self.read_progress()
         i=self.running
         self.proc.deleteLater()
         self.proc=None
@@ -479,6 +502,7 @@ class Window(QMainWindow):
         self.status.setText(ui_text('已複製檢查結果。'))
 
     def closeEvent(self,event):
+        self.progress_timer.stop()
         if self.proc:
             self.queue.clear()
             self.proc.blockSignals(True)
@@ -495,6 +519,9 @@ def main():
     app.setStyleSheet(STYLE)
     win=Window()
     win.show()
+    ready = os.getenv('JC_UI_READY_FILE')
+    if ready:
+        QTimer.singleShot(0, lambda: Path(ready).touch())
     if sys.argv[1:]:
         win.enqueue(sys.argv[1:])
     return app.exec()
