@@ -1,0 +1,34 @@
+name: Publish v1.0.3 Windows release
+on:
+  push:
+    branches: [publish-v1.0.3]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'baphont/JCW-STL' && github.actor == 'baphont'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify the tested Windows binary and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: baphont/JCW-STL
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/baphont/JCW-STL/git/blobs/ddcdc644a525c4c22d832fa95b73a47fd98ac321 --jq .content | base64 -d > JCW-STL.exe
+          echo 'B415E6B5C8B3776D8B4A106921766114FE215B419FD985DC45FCCF0FF2C0699F  JCW-STL.exe' > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          cat > notes.md <<'END'
+          Windows x64 · [JC.WORK](https://link.jc-factory.net/)
+
+          更新應用程式圖示、視窗標題與專案識別。保留原有功能與設定。
+
+          下載 JCW-STL.exe 後需使用相容的 Python 環境，設定方式見 README。10 項網格測試通過，內嵌程式已用合成齒輪確認 24 條開放邊。啟動器未數位簽章。
+
+          SHA-256 · JCW-STL.exe
+
+          `B415E6B5C8B3776D8B4A106921766114FE215B419FD985DC45FCCF0FF2C0699F`
+          END
+          gh release create v1.0.3 JCW-STL.exe SHA256SUMS.txt --target 1b971a5c94e9cd75dca78b1c797641216fc07cb4 --title 'JCW-STL v1.0.3｜JC.WORK' --notes-file notes.md
