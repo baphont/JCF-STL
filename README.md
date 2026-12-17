@@ -1,38 +1,34 @@
+[繁體中文（台灣）](README.zh-TW.md) · **English (US)** · [日本語](README.ja-JP.md)
+
 <img src="docs/jc-work.svg" alt="JC.WORK" width="175">
 
 # JCW-STL｜JC.WORK
 
-STL Mesh Inspector
+STL mesh inspector for Windows
 
-A desktop tool by [JC.WORK](https://link.jc-factory.net/), formerly called JCF-STL.
+The app follows your system display language. It supports Traditional Chinese (Taiwan), US English, and Japanese. Other languages default to English.
 
-**Find the gap before you slice.** Drag STL files into a local desktop inspector and step through suspicious geometry in two projections or a rotatable wireframe.
+This [JC.WORK](https://link.jc-factory.net/) desktop tool was formerly called JCF-STL. Drop one or more STL files into the window to locate mesh problems in two projections or a rotatable wireframe. Files stay local and the originals remain unchanged.
 
-**切片前先看缺口在哪裡。** 一次拖入多個 STL，從正視、俯視和旋轉線框逐處查看異常。全程在本機檢查，保留原檔。
+**[Download JCW-STL.exe](https://github.com/baphont/JCW-STL/raw/refs/heads/main/downloads/JCW-STL.exe)** · v1.2.0 · [SHA-256](downloads/SHA256SUMS.txt)
 
-**[Download JCW-STL.exe · Windows 下載 ↗](https://github.com/baphont/JCW-STL/raw/refs/heads/main/downloads/JCW-STL.exe)** · v1.1.1
+The launcher contains the app code. It needs an existing Python environment with the listed dependencies. See [Setup](#setup).
 
-SHA-256 `b07b5181d25c74aa4b77d7673d172787e3e6f49c4622ce6edf179cce62f5e0c0`
+[Release history](https://github.com/baphont/JCW-STL/releases) · [Credits](CREDITS.md) · [Support the author](https://link.jc-factory.net/)
 
-Requires Python with the listed dependencies. See [setup](#try-it) for first use.
+## Window controls
 
-輕量啟動器需要相容的 Python 環境，首次使用請看[繁中設定說明](README.zh-TW.md)。
-
-[繁體中文使用說明](README.zh-TW.md) · [Release notes & SHA-256](https://github.com/baphont/JCW-STL/releases) · [Support the author / 支持作者](https://link.jc-factory.net/) · [Credits](CREDITS.md)
-
-## Frameless window
-
-Drag the top edge beside the name to move the window. Double-click the strip to maximize or restore. Right-click it for window controls. Select a theme in the footer.
+Drag the empty space at the top to move the window. Double-click there to maximize or restore it, or right-click for the window menu. Use × to close the app and the buttons at the bottom left to change themes.
 
 | Dark · Original | Light · Hojicha |
 | --- | --- |
-| ![JCW-STL dark](docs/preview.png) | ![JCW-STL light](docs/preview-light.png) |
+| ![JCW-STL dark](docs/en-US/preview.png) | ![JCW-STL light](docs/en-US/preview-light.png) |
 
-The sample has **two missing patches and 24 open edges**. An edge count alone cannot tell you how many holes to fix. The two views show which part of the rim needs attention.
+The demo gear has **two holes and 24 open edges**. A hole may have many edges, so the count alone cannot tell you how many holes need attention.
 
-## Try it
+## Setup
 
-Windows, Python 3.11 recommended. The interface is in Traditional Chinese. From the extracted source folder in PowerShell, run these commands once to set up the environment.
+Use Python 3.11 or later. Open PowerShell in the extracted source folder and run these commands to create a virtual environment, generate the sample gear, and inspect it.
 
 ```powershell
 python -m venv .venv
@@ -41,16 +37,23 @@ python -m venv .venv
 .\.venv\Scripts\python.exe . demo-gear.stl
 ```
 
-The demo is a test fixture with deliberate holes. To open the empty inspector later, run `.\.venv\Scripts\python.exe .` or drop files on the Windows launcher. **The launcher needs a compatible Python environment.** It embeds the app code only. See [runtime options](README.zh-TW.md) for the FreeCAD 1.1 fallback.
+To start with an empty window, run `.\.venv\Scripts\python.exe .`. You can also start `JCW-STL.exe` directly or drop files onto it.
+
+The launcher checks `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use an environment variable, set it to the full path of a compatible Python executable.
+
+## Inspect a model
+
+- Select a file in the top menu. Recheck it to reload the original. Use the copy button to copy a text report.
+- Pick a result with a nonzero count, then move to the next or previous location. A purple circle marks the current target.
+- In the two-view layout, drag to pan, scroll to zoom, and double-click to reset. In 3D mode, drag to rotate and right-drag to pan. The projection includes back faces and interior walls.
 
 ## Read the results
 
-- **Red** marks boundary edges, non-manifold edges or vertices, conflicting face winding, duplicate faces, near-zero areas and detected self-intersections.
-- **Orange** flags shells with reversed orientation and slivers with a longest-edge to altitude ratio over 1,000. A cavity or a sliver can be intentional.
-- Click a result with a nonzero count, then **下一處** (next) or **上一處** (previous). Scroll to zoom, drag to pan and double-click to reset. In **3D 旋轉**, drag to rotate and right-drag to pan. The projection includes hidden geometry.
-- **複製檢查結果** copies a text report. Each queued file runs in its own worker. The inspector never uploads or repairs the model.
-
-Coordinates are interpreted as mm. Only exactly coincident vertices are merged. Maximum file size is 220 MB and the face limit is one million. Intersection testing uses numerical tolerances and a candidate limit. An incomplete scan is flagged. Check wall thickness, fit, toolpaths and strength separately.
+- **Red** marks open edges, non-manifold edges or vertices, conflicting face winding, duplicate faces, near-zero areas, and detected self-intersections. Duplicate and winding counts include all affected faces.
+- **Orange** marks potentially reversed closed shells and slivers with a longest-edge to altitude ratio above 1,000. A reversed shell may represent an intentional cavity.
+- Coordinates are interpreted in mm. Only exactly coincident vertices are merged. The area threshold is 1e-12 mm². Check wall thickness, tolerances, toolpaths, and strength separately.
+- Intersection testing uses bounding boxes and separating axes. Ordinary contact along shared edges or vertices is excluded. Tiny gaps, nearly coplanar faces, and rounding can affect the results. The app flags incomplete scans if the candidate limit is reached.
+- Files are limited to 220 MB and one million faces each. Available memory may impose a lower limit. Each file runs in a separate worker, so an error in one file does not stop the queue. Temporary results are cleared on normal exit.
 
 ## Test and build
 
@@ -59,12 +62,10 @@ Coordinates are interpreted as mm. Only exactly coincident vertices are merged. 
 .\.venv\Scripts\python.exe build.py
 ```
 
-The Windows build uses the 64-bit .NET Framework 4 C# compiler. Set `JCW_STL_PYTHON` (legacy `JCF_STL_PYTHON` also works) to the full path of a compatible `pythonw.exe`, or place the launcher next to the configured `.venv` directory.
+The Windows build uses the 64-bit .NET Framework 4 C# compiler to build `Launcher.cs`, then appends the Python application. The entry point is `__main__.py`. Mesh checks and drawing live in `inspect_stl.py` and `viewer.py`.
 
-## Contribute
+[Report an issue](https://github.com/baphont/JCW-STL/issues) with the version, expected result, and a minimal model you can share publicly. Keep customer designs private.
 
-A star helps other makers find the project. [Report a problem](https://github.com/baphont/JCW-STL/issues) with the version, expected result and a minimal model you can share publicly. Please keep customer designs private.
+[MIT license](LICENSE) · [References and dependency licenses](CREDITS.md)
 
-[MIT](LICENSE) · JC.WORK · [References and dependency licenses](CREDITS.md)
-
-The JC.WORK brand artwork is excluded from the MIT license.
+The MIT license excludes JC.WORK brand artwork.
