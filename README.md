@@ -1,4 +1,8 @@
-# JCW-STL · STL Mesh Inspector
+<img src="docs/jc-work.svg" alt="JC.WORK" width="175">
+
+# JCW-STL｜JC.WORK
+
+STL Mesh Inspector
 
 A desktop tool by [JC.WORK](https://link.jc-factory.net/), formerly called JCF-STL.
 
@@ -6,9 +10,9 @@ A desktop tool by [JC.WORK](https://link.jc-factory.net/), formerly called JCF-S
 
 **切片前先看缺口在哪裡。** 一次拖入多個 STL，從正視、俯視和旋轉線框逐處查看異常。全程在本機檢查，保留原檔。
 
-**[Download JCW-STL.exe · Windows 下載 ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.2
+**[Download JCW-STL.exe · Windows 下載 ↗](https://github.com/baphont/JCW-STL/releases/download/v1.0.3/JCW-STL.exe)** · GitHub Releases · v1.0.3
 
-SHA-256 `a550fb42df2e6ad4506ce4d0bd6b37d519fc997580a2ab7ae2f6cc9d94f43e26`
+SHA-256 `b415e6b5c8b3776d8b4a106921766114fe215b419fd985dc45fccf0ff2c0699f`
 
 Requires Python with the listed dependencies. See [setup](#try-it) for first use.
 
@@ -56,3 +60,5 @@ The Windows build uses the 64-bit .NET Framework 4 C# compiler. Set `JCW_STL_PYT
 A star helps other makers find the project. [Report a problem](https://github.com/baphont/JCW-STL/issues) with the version, expected result and a minimal model you can share publicly. Please keep customer designs private.
 
 [MIT](LICENSE) · JC.WORK · [References and dependency licenses](CREDITS.md)
+
+The JC.WORK brand artwork is excluded from the MIT license.

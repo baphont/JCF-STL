@@ -8,7 +8,7 @@ using System.Linq;
 [assembly: AssemblyTitle("JCW-STL")]
 [assembly: AssemblyProduct("JCW-STL")]
 [assembly: AssemblyCompany("JC.WORK")]
-[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyVersion("1.0.3.0")]
 
 internal static class Launcher
 {
@@ -45,7 +45,7 @@ internal static class Launcher
         }
         catch (Exception error)
         {
-            MessageBox.Show(error.Message, "JCW-STL", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(error.Message, "JCW-STL｜JC.WORK", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return 1;
         }
     }

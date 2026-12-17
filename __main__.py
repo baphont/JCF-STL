@@ -102,7 +102,7 @@ def button(text,action,style=''):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('JCW-STL 1.0.2  |  STL 網格檢查')
+        self.setWindowTitle("JCW-STL｜JC.WORK")
         self.setWindowIcon(brand_icon())
         self.resize(1200,760)
         self.setMinimumSize(950,650)

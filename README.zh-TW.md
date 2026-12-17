@@ -1,10 +1,14 @@
-# JCW-STL｜STL 3D 模型檢測工具
+<img src="docs/jc-work.svg" alt="JC.WORK" width="175">
+
+# JCW-STL｜JC.WORK
+
+STL 3D 模型檢測工具
 
 [JC.WORK](https://link.jc-factory.net/) 開發的桌面工具，原名 JCF-STL。
 
-**[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drive_link)** · Google Drive · v1.0.2
+**[下載 JCW-STL.exe（Windows） ↗](https://github.com/baphont/JCW-STL/releases/download/v1.0.3/JCW-STL.exe)** · GitHub Releases · v1.0.3
 
-SHA-256 `a550fb42df2e6ad4506ce4d0bd6b37d519fc997580a2ab7ae2f6cc9d94f43e26`
+SHA-256 `b415e6b5c8b3776d8b4a106921766114fe215b419fd985dc45fccf0ff2c0699f`
 
 這是輕量啟動器，需搭配已安裝相依套件的 Python 環境。若尚未設定，請先看下方的「原始碼執行與建置」。
 
@@ -43,3 +47,5 @@ python -m venv .venv
 ```
 
 build.py 使用 Windows .NET Framework 4 的 csc.exe 編譯啟動程式並附加 Python zipapp，產生 JCW-STL.exe。Launcher.cs 負責 Windows 拖入檔名及尋找執行環境。__main__.py 管理介面與獨立檢查程序，inspect_stl.py 提供幾何檢查，viewer.py 繪製投影。原始碼採 MIT 授權，相依套件各依其授權條款。
+
+JC.WORK 品牌標誌不包含在 MIT 授權範圍內。
