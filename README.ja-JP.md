@@ -1,16 +1,16 @@
 [繁體中文（台灣）](README.zh-TW.md) · [English (US)](README.md) · **日本語**
 
-<img src="docs/jc-work.svg" alt="JC.WORK" width="175">
+<img src="docs/jc-work.svg" alt="JC.WAAKU" width="175">
 
-# JCW-STL｜JC.WORK
+# JCW-STL｜JC.WAAKU
 
 Windows 用 STL メッシュ検査ツール
 
 起動時にシステムの表示言語に合わせて、日本語、繁体字中国語（台湾）、英語（米国）のいずれかで表示します。その他の言語では英語で表示します。
 
-[JC.WORK](https://link.jc-factory.net/) のデスクトップツールです。旧名称は JCF-STL です。複数の STL ファイルをまとめてドロップし、正面図・上面図や回転できるワイヤーフレームで問題の箇所を確認できます。検査はローカルで行い、元のファイルは変更しません。
+[JC.WAAKU](https://link.jc-factory.net/) のデスクトップツールです。旧名称は JCF-STL です。複数の STL ファイルをまとめてドロップし、正面図・上面図や回転できるワイヤーフレームで問題の箇所を確認できます。検査はローカルで行い、元のファイルは変更しません。
 
-**[JCW-STL.exe をダウンロード](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.0 · [SHA-256](downloads/SHA256SUMS.txt)
+**[JCW-STL.exe をダウンロード](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.1 · [SHA-256](downloads/SHA256SUMS.txt)
 
 > [!NOTE]
 > **EXE 版は初回の起動に少し時間がかかります。** 初回と更新後の最初の起動時に、必要なファイルを `%LOCALAPPDATA%\JC.WORK\Runtime` に展開します。次回からは展開済みのファイルをそのまま使うため、毎回展開する必要はありません。
@@ -42,7 +42,7 @@ python -m venv .venv
 
 空の画面で起動する場合は `.\.venv\Scripts\python.exe .` を実行します。`JCW-STL.exe` を直接開くことも、STL ファイルを EXE にドロップすることもできます。
 
-外部の Python を使う旧版の軽量ランチャーは、環境変数 `JCW_STL_PYTHON`、旧名の `JCF_STL_PYTHON`、EXE と同じフォルダーの `.venv\Scripts\pythonw.exe`、標準の場所にインストールした FreeCAD 1.1 の `pythonw.exe` の順に探します。環境変数を使う場合は Python 実行ファイルのフルパスを指定してください。上記の v1.3.0 単体版ではこれらの設定は不要です。
+外部の Python を使う旧版の軽量ランチャーは、環境変数 `JCW_STL_PYTHON`、旧名の `JCF_STL_PYTHON`、EXE と同じフォルダーの `.venv\Scripts\pythonw.exe`、標準の場所にインストールした FreeCAD 1.1 の `pythonw.exe` の順に探します。環境変数を使う場合は Python 実行ファイルのフルパスを指定してください。上記の v1.3.1 単体版ではこれらの設定は不要です。
 
 ## モデルの確認
 
@@ -72,4 +72,4 @@ python -m venv .venv
 
 [MIT ライセンス](LICENSE) · [参考資料と依存パッケージのライセンス](CREDITS.md)
 
-JC.WORK のブランド画像は MIT ライセンスの対象外です。
+JC.WAAKU のブランド画像は MIT ライセンスの対象外です。

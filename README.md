@@ -1,16 +1,16 @@
 [繁體中文（台灣）](README.zh-TW.md) · **English (US)** · [日本語](README.ja-JP.md)
 
-<img src="docs/jc-work.svg" alt="JC.WORK" width="175">
+<img src="docs/jc-work.svg" alt="JC.WAAKU" width="175">
 
-# JCW-STL｜JC.WORK
+# JCW-STL｜JC.WAAKU
 
 STL mesh inspector for Windows
 
 The app follows your system display language. It supports Traditional Chinese (Taiwan), US English, and Japanese. Other languages default to English.
 
-This [JC.WORK](https://link.jc-factory.net/) desktop tool was formerly called JCF-STL. Drop one or more STL files into the window to locate mesh problems in two projections or a rotatable wireframe. Files stay local and the originals remain unchanged.
+This [JC.WAAKU](https://link.jc-factory.net/) desktop tool was formerly called JCF-STL. Drop one or more STL files into the window to locate mesh problems in two projections or a rotatable wireframe. Files stay local and the originals remain unchanged.
 
-**[Download JCW-STL.exe](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.0 · [SHA-256](downloads/SHA256SUMS.txt)
+**[Download JCW-STL.exe](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.1 · [SHA-256](downloads/SHA256SUMS.txt)
 
 > [!NOTE]
 > **The EXE takes longer to start the first time.** On first launch and after each update, the app extracts the required components to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those local files without extracting them again.
@@ -42,7 +42,7 @@ python -m venv .venv
 
 To start with an empty window, run `.\.venv\Scripts\python.exe .`. You can also start `JCW-STL.exe` directly or drop files onto it.
 
-Older lightweight launchers that require an external Python installation check `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use one of these variables, set it to the full path of a compatible Python executable. The single-file v1.3.0 download needs none of these settings.
+Older lightweight launchers that require an external Python installation check `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use one of these variables, set it to the full path of a compatible Python executable. The single-file v1.3.1 download needs none of these settings.
 
 ## Inspect a model
 
@@ -72,4 +72,4 @@ Run `build.py` to build the Windows executable. The entry point is `__main__.py`
 
 [MIT license](LICENSE) · [References and dependency licenses](CREDITS.md)
 
-The MIT license excludes JC.WORK brand artwork.
+The MIT license excludes JC.WAAKU brand artwork.

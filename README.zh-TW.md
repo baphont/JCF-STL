@@ -1,16 +1,16 @@
 **繁體中文（台灣）** · [English (US)](README.md) · [日本語](README.ja-JP.md)
 
-<img src="docs/jc-work.svg" alt="JC.WORK" width="175">
+<img src="docs/jc-work.svg" alt="JC.WAAKU" width="175">
 
-# JCW-STL｜JC.WORK
+# JCW-STL｜JC.WAAKU
 
 STL 3D 模型檢測工具
 
 啟動時會依系統的顯示語言選用繁體中文（台灣）、美式英文或日文，其他語言使用英文。
 
-[JC.WORK](https://link.jc-factory.net/) 開發的桌面工具，原名 JCF-STL。
+[JC.WAAKU](https://link.jc-factory.net/) 開發的桌面工具，原名 JCF-STL。
 
-**[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.0 · [SHA-256](downloads/SHA256SUMS.txt)
+**[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.1 · [SHA-256](downloads/SHA256SUMS.txt)
 
 > [!NOTE]
 > **EXE 版首次執行會比較緩慢。** 第一次開啟或更新版本後首次啟動時，程式會將必要元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`。之後會直接使用本機已解壓的元件，不必每次重新解壓。
@@ -29,11 +29,11 @@ STL 3D 模型檢測工具
 
 想重現上圖，可在原始碼資料夾執行 `python demo.py`，將產生的 `demo-gear.stl` 拖入視窗。這顆齒輪有 2 個缺口，共 24 條開放邊。每個缺口由多條邊圍成，因此開放邊數不能直接當作破洞數。
 
-本機 STL 網格檢查工具。可一次拖入多個 STL，依序檢查並在視窗內標記位置。作者連結 [JC.WORK](https://link.jc-factory.net/)。
+本機 STL 網格檢查工具。可一次拖入多個 STL，依序檢查並在視窗內標記位置。作者連結 [JC.WAAKU](https://link.jc-factory.net/)。
 
 ## Windows 使用方法
 
-直接開啟 `JCW-STL.exe`，或將 STL 檔案拖到執行檔上。檢查不需要網路。點擊右下角的 JC.WORK 標誌才會開啟外部網頁。
+直接開啟 `JCW-STL.exe`，或將 STL 檔案拖到執行檔上。檢查不需要網路。點擊右下角的 JC.WAAKU 標誌才會開啟外部網頁。
 
 在雙視圖中拖曳可平移，滾輪縮放，雙擊還原。切換到「3D 旋轉」後按住左鍵旋轉，右鍵平移。預覽為透視背面和內壁的正交網格投影。點選非零的檢查項目可篩選，再按「下一處」定位。紫色圈標出目前目標。上方選單可切換檔案。「重新檢查」重新讀取原檔。「複製檢查結果」複製文字報告。
 
@@ -60,8 +60,8 @@ python -m venv .venv
 
 `build.py` 可建置 Windows 執行檔。`__main__.py` 管理介面與獨立檢查程序，inspect_stl.py 提供幾何檢查，viewer.py 繪製投影。原始碼採 [MIT](LICENSE) 授權，相依套件各依其授權條款。
 
-若仍在使用需要外部 Python 的舊版輕量啟動器，它會依序查找 `JCW_STL_PYTHON`、`JCF_STL_PYTHON`、同層的 `.venv\Scripts\pythonw.exe` 及 FreeCAD 1.1 的 Python。上方的 v1.3.0 單檔版不需這些設定。
+若仍在使用需要外部 Python 的舊版輕量啟動器，它會依序查找 `JCW_STL_PYTHON`、`JCF_STL_PYTHON`、同層的 `.venv\Scripts\pythonw.exe` 及 FreeCAD 1.1 的 Python。上方的 v1.3.1 單檔版不需這些設定。
 
 [回報問題](https://github.com/baphont/JCW-STL/issues) 時請附上版本、預期結果和可公開的最小測試模型。請勿上傳客戶設計圖。
 
-JC.WORK 品牌標誌不包含在 MIT 授權範圍內。
+JC.WAAKU 品牌標誌不包含在 MIT 授權範圍內。
