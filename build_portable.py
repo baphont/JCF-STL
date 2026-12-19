@@ -11,7 +11,7 @@ from PIL import Image
 
 def build(dest):
     root = Path(__file__).resolve().parent
-    version = "1.3.1.0"
+    version = "1.3.3.0"
     number = tuple(map(int, version.split(".")))
     with tempfile.TemporaryDirectory(prefix="jcw-stl-build-") as scratch:
         icon = Path(scratch) / "app.ico"
@@ -36,6 +36,7 @@ VSVersionInfo(
             "--name", "JCW-STL", "--icon", str(icon), "--version-file", str(resource),
             "--workpath", scratch, "--specpath", scratch, "--distpath", str(dest.resolve()),
             "--add-data", str(root / "jc-display.png") + ";.",
+            "--add-data", str(root / "fonts") + ";fonts",
             "--add-data", str(root / "LICENSE") + ";.",
             "--add-data", str(root / "CREDITS.md") + ";.",
             "--exclude-module", "tkinter", "--exclude-module", "matplotlib",

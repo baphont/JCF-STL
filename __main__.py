@@ -53,7 +53,7 @@ CHECKS = {
 }
 ADVISORY = ('thin', 'reversed')
 STYLE = """
-QWidget { font-family:'Microsoft JhengHei UI','Segoe UI'; font-size:14px; color:#dedfe0; }
+QWidget {  font-size:14px; color:#dedfe0; }
 QMainWindow,#root {background:#1e1e1e;}
 QFrame#panel {background:#252526; border:1px solid #3e3e42; border-radius:8px;}
 QPushButton,QComboBox {background:#353537;border:1px solid #505054;border-radius:5px;padding:7px 13px;color:white;}
@@ -515,6 +515,8 @@ class Window(QMainWindow):
 
 def main():
     app=QApplication(sys.argv[:1])
+    from jc_font import install_font
+    install_font(app)
     app.setStyle('Fusion')
     app.setStyleSheet(STYLE)
     win=Window()

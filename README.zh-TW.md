@@ -8,7 +8,7 @@ JCW-STL 會自動檢查 STL 模型，在圖上標出破洞邊緣、重複面和�
 
 ## 下載與啟動
 
-**[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.1 · [SHA-256](downloads/SHA256SUMS.txt)
+**[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.3 · [SHA-256](downloads/SHA256SUMS.txt)
 
 Windows x64 的單檔 EXE 可直接開啟，免裝 Python。首次啟動或更新後第一次開啟時，程式會把元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`，需要稍等。之後會沿用已解壓的元件。
 
@@ -23,6 +23,10 @@ Windows x64 的單檔 EXE 可直接開啟，免裝 Python。首次啟動或更�
 在上方選單切換檔案。修改原檔後按「重新檢查」，需要文字報告時按「複製檢查結果」。
 
 雙視圖中，拖曳可平移，滾輪可縮放，雙擊還原。選「3D 旋轉」後，用左鍵旋轉、右鍵平移。畫面也會顯示背面和內壁的線條。
+
+## 介面字型
+
+內建 [WAAKU Fold 方折體](fonts/README.md) SemiBold 600，免安裝，啟動時不需連網下載字型。字型採 [SIL OFL 1.1](fonts/OFL.txt) 授權，散布時請保留版權與授權文件。
 
 ## 無標題列介面
 
@@ -57,7 +61,7 @@ python -m venv .venv
 
 `build.py` 可建置 Windows 執行檔。`__main__.py` 管理介面與獨立檢查程序，inspect_stl.py 提供幾何檢查，viewer.py 繪製投影。原始碼採 [MIT](LICENSE) 授權，相依套件各依其授權條款。
 
-若仍在使用需要外部 Python 的舊版輕量啟動器，它會依序查找 `JCW_STL_PYTHON`、`JCF_STL_PYTHON`、同層的 `.venv\Scripts\pythonw.exe` 及 FreeCAD 1.1 的 Python。上方的 v1.3.1 單檔版不需這些設定。
+若仍在使用需要外部 Python 的舊版輕量啟動器，它會依序查找 `JCW_STL_PYTHON`、`JCF_STL_PYTHON`、同層的 `.venv\Scripts\pythonw.exe` 及 FreeCAD 1.1 的 Python。上方的 v1.3.3 單檔版不需這些設定。
 
 [回報問題](https://github.com/baphont/JCW-STL/issues) 時請附上版本、預期結果和可公開的最小測試模型。請勿上傳客戶設計圖。
 

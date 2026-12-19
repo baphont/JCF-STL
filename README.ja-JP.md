@@ -8,7 +8,7 @@ JCW-STL は STL ファイルをまとめて検査し、穴の縁や面の重複�
 
 ## ダウンロードと起動
 
-**[JCW-STL.exe をダウンロード](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.1 · [SHA-256](downloads/SHA256SUMS.txt)
+**[JCW-STL.exe をダウンロード](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.3 · [SHA-256](downloads/SHA256SUMS.txt)
 
 Windows x64 版の EXE は Python をインストールせずに実行できます。初回と更新後の初回は `%LOCALAPPDATA%\JC.WORK\Runtime` に必要なファイルを展開するため、起動に少し時間がかかります。次回からは展開済みのファイルを使います。
 
@@ -23,6 +23,10 @@ STL ファイルをドロップし、件数のある項目を選びます。「�
 上部のメニューでファイルを切り替えます。元のファイルを編集したら「再検査」で読み直します。「結果をコピー」で検査結果をテキストとしてコピーできます。
 
 2 画面表示ではドラッグで移動、ホイールで拡大・縮小、ダブルクリックで表示を元に戻せます。「3D 回転」では左ドラッグで回転、右ドラッグで移動します。裏面や内壁の線も表示されます。
+
+## 画面のフォント
+
+[WAAKU Fold](fonts/README.md) SemiBold 600 を同梱しています。フォントのインストールや起動時のダウンロードは不要です。フォントを再配布する際は著作権表示と [SIL OFL 1.1](fonts/OFL.txt) のライセンス文書を同梱してください。
 
 ## ウィンドウの操作
 
@@ -55,7 +59,7 @@ python -m venv .venv
 
 空の画面で起動する場合は `.\.venv\Scripts\python.exe .` を実行します。`JCW-STL.exe` を直接開くことも、STL ファイルを EXE にドロップすることもできます。
 
-外部の Python を使う旧版の軽量ランチャーは、環境変数 `JCW_STL_PYTHON`、旧名の `JCF_STL_PYTHON`、EXE と同じフォルダーの `.venv\Scripts\pythonw.exe`、標準の場所にインストールした FreeCAD 1.1 の `pythonw.exe` の順に探します。環境変数を使う場合は Python 実行ファイルのフルパスを指定してください。上記の v1.3.1 単体版ではこれらの設定は不要です。
+外部の Python を使う旧版の軽量ランチャーは、環境変数 `JCW_STL_PYTHON`、旧名の `JCF_STL_PYTHON`、EXE と同じフォルダーの `.venv\Scripts\pythonw.exe`、標準の場所にインストールした FreeCAD 1.1 の `pythonw.exe` の順に探します。環境変数を使う場合は Python 実行ファイルのフルパスを指定してください。上記の v1.3.3 単体版ではこれらの設定は不要です。
 
 ## テストとビルド
 

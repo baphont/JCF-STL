@@ -8,7 +8,7 @@ JCW-STL checks one or more STL files and marks open edges, duplicate faces and i
 
 ## Download and start
 
-**[Download JCW-STL.exe](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.1 · [SHA-256](downloads/SHA256SUMS.txt)
+**[Download JCW-STL.exe](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.3 · [SHA-256](downloads/SHA256SUMS.txt)
 
 Open the Windows x64 EXE directly. It includes Python. The first launch after each download or update can take a moment while the app unpacks its files to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those files.
 
@@ -23,6 +23,10 @@ Drop your STL files into the window. Select an issue with a nonzero count and cl
 Switch files in the top menu. Click **Recheck** to reload a file after editing it, or **Copy report** to copy the results as text.
 
 In the two-view layout, drag to pan, scroll to zoom and double-click to reset. In **Rotate 3D**, drag to rotate and right-drag to pan. The wireframe also shows back faces and interior walls.
+
+## Interface font
+
+[WAAKU Fold](fonts/README.md) SemiBold 600 is bundled with the app. It works offline without a separate font installation. Keep the copyright notice and [SIL OFL 1.1 license](fonts/OFL.txt) with the font when redistributing it.
 
 ## Window controls
 
@@ -55,7 +59,7 @@ python -m venv .venv
 
 To start with an empty window, run `.\.venv\Scripts\python.exe .`. You can also start `JCW-STL.exe` directly or drop files onto it.
 
-Older lightweight launchers that require an external Python installation check `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use one of these variables, set it to the full path of a compatible Python executable. The single-file v1.3.1 download needs none of these settings.
+Older lightweight launchers that require an external Python installation check `JCW_STL_PYTHON`, the legacy `JCF_STL_PYTHON` variable, a sibling `.venv\Scripts\pythonw.exe`, and the standard FreeCAD 1.1 installation. If you use one of these variables, set it to the full path of a compatible Python executable. The single-file v1.3.3 download needs none of these settings.
 
 ## Test and build
 
