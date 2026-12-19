@@ -1,14 +1,14 @@
+# JCW-STL | Offline STL mesh inspection
+
+JCW-STL checks one or more STL files offline and marks open edges, duplicate faces and intersecting triangles on each model. You can inspect each location to see what needs repair. The original files stay unchanged.
+
 [繁體中文（台灣）](README.zh-TW.md) · **English (US)** · [日本語](README.ja-JP.md)
 
 <img src="docs/jc-work.svg" alt="JC.WAAKU" width="175">
 
-# JCW-STL｜JC.WAAKU
-
-JCW-STL checks one or more STL files and marks open edges, duplicate faces and intersecting triangles on each model. The original files stay unchanged.
-
 ## Download and start
 
-**[Download JCW-STL.exe](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.3 · [SHA-256](downloads/SHA256SUMS.txt)
+Windows x64 · v1.3.3　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.3/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[Download source ZIP](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
 
 Open the Windows x64 EXE directly. It includes Python. The first launch after each download or update can take a moment while the app unpacks its files to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those files.
 

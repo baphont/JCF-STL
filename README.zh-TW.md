@@ -1,14 +1,14 @@
+# JCW-STL｜離線 STL 網格檢查與異常定位
+
+JCW-STL 會在電腦上逐一檢查 STL 模型，標出破洞邊緣、重複面和三角面互相穿過的位置。你可以在模型上逐處查看，確認哪些地方需要修補。檢查過程不需連網，也不會修改原檔。
+
 **繁體中文（台灣）** · [English (US)](README.md) · [日本語](README.ja-JP.md)
 
 <img src="docs/jc-work.svg" alt="JC.WAAKU" width="175">
 
-# JCW-STL｜JC.WAAKU
-
-JCW-STL 會自動檢查 STL 模型，在圖上標出破洞邊緣、重複面和互相穿過的三角面。可以一次檢查多個檔案，原檔會保持不變。
-
 ## 下載與啟動
 
-**[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.3 · [SHA-256](downloads/SHA256SUMS.txt)
+Windows x64 · v1.3.3　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.3/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[下載原始碼 ZIP](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
 
 Windows x64 的單檔 EXE 可直接開啟，免裝 Python。首次啟動或更新後第一次開啟時，程式會把元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`，需要稍等。之後會沿用已解壓的元件。
 

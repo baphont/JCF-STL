@@ -1,14 +1,14 @@
+# JCW-STL｜オフラインでの STL メッシュ検査と問題箇所の特定
+
+JCW-STL は複数の STL ファイルをオフラインで検査し、穴の縁、面の重複、三角形同士の交差をモデル上に表示します。該当箇所を順に見ながら、修正が必要な場所を確認できます。元のファイルは変更しません。
+
 [繁體中文（台灣）](README.zh-TW.md) · [English (US)](README.md) · **日本語**
 
 <img src="docs/jc-work.svg" alt="JC.WAAKU" width="175">
 
-# JCW-STL｜JC.WAAKU
-
-JCW-STL は STL ファイルをまとめて検査し、穴の縁や面の重複、三角形同士の交差をモデル上に表示します。元のファイルは変更しません。
-
 ## ダウンロードと起動
 
-**[JCW-STL.exe をダウンロード](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.3 · [SHA-256](downloads/SHA256SUMS.txt)
+Windows x64 · v1.3.3　·　[JCW-STL.exe](https://github.com/baphont/JCW-STL/releases/download/v1.3.3/JCW-STL.exe)　·　[SHA-256](downloads/SHA256SUMS.txt)　·　[ソースコードをダウンロード（ZIP）](https://github.com/baphont/JCW-STL/archive/refs/heads/main.zip)
 
 Windows x64 版の EXE は Python をインストールせずに実行できます。初回と更新後の初回は `%LOCALAPPDATA%\JC.WORK\Runtime` に必要なファイルを展開するため、起動に少し時間がかかります。次回からは展開済みのファイルを使います。
 
