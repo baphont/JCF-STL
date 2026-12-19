@@ -4,20 +4,25 @@
 
 # JCW-STL｜JC.WAAKU
 
-STL 3D 模型檢測工具
+JCW-STL 會檢查 STL 模型，並在圖上標出破洞邊緣、重複面和自相交的位置。把一個或多個檔案拖進視窗，點選數量大於零的檢查項目，再按「下一處」逐一查看。
 
-啟動時會依系統的顯示語言選用繁體中文（台灣）、美式英文或日文，其他語言使用英文。
+檢查在本機完成，原檔不會被修改。紫色圓圈標示目前的位置。一個洞可能由多條邊圍成，所以「開放邊」的數量不能直接當成破洞數。
 
-[JC.WAAKU](https://link.jc-factory.net/) 開發的桌面工具，原名 JCF-STL。
+## 下載與啟動
 
 **[下載 JCW-STL.exe（Windows） ↗](https://drive.google.com/file/d/1a338BKU_cO7VnYHkXzuz5AaCFSSe-Bs0/view?usp=drivesdk)** · v1.3.1 · [SHA-256](downloads/SHA256SUMS.txt)
 
-> [!NOTE]
-> **EXE 版首次執行會比較緩慢。** 第一次開啟或更新版本後首次啟動時，程式會將必要元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`。之後會直接使用本機已解壓的元件，不必每次重新解壓。
->
-> Windows x64 單檔 EXE 可直接執行，無需另裝 Python 或 FreeCAD。從原始碼執行時，才需要依下方說明安裝 Python 和相依套件。
+Windows x64 的單檔 EXE 可直接開啟，免裝 Python。首次啟動或更新後第一次開啟時，程式會把元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`，需要稍等。之後會沿用已解壓的元件。
 
-[English](README.md) · [版本紀錄](https://github.com/baphont/JCW-STL/releases) · [參考來源與相依套件](CREDITS.md) · [支持作者](https://link.jc-factory.net/)
+介面會在啟動時跟隨 Windows 顯示語言。支援繁體中文、英文和日文，其他語言顯示英文。
+
+[English](README.md) · [版本紀錄](https://github.com/baphont/JCW-STL/releases) · [參考來源與相依套件](CREDITS.md) · [JC.WAAKU](https://link.jc-factory.net/)
+
+## 查看模型
+
+在上方選單切換檔案。修改原檔後按「重新檢查」，需要文字報告時按「複製檢查結果」。
+
+雙視圖中，拖曳可平移，滾輪可縮放，雙擊還原。選「3D 旋轉」後，用左鍵旋轉、右鍵平移。畫面也會顯示背面和內壁的線條。
 
 ## 無標題列介面
 
@@ -26,16 +31,6 @@ STL 3D 模型檢測工具
 | 深色 · 原配色 | 淺色 · 焙茶 |
 | --- | --- |
 | ![JCW-STL dark](docs/preview.png) | ![JCW-STL light](docs/preview-light.png) |
-
-想重現上圖，可在原始碼資料夾執行 `python demo.py`，將產生的 `demo-gear.stl` 拖入視窗。這顆齒輪有 2 個缺口，共 24 條開放邊。每個缺口由多條邊圍成，因此開放邊數不能直接當作破洞數。
-
-本機 STL 網格檢查工具。可一次拖入多個 STL，依序檢查並在視窗內標記位置。作者連結 [JC.WAAKU](https://link.jc-factory.net/)。
-
-## Windows 使用方法
-
-直接開啟 `JCW-STL.exe`，或將 STL 檔案拖到執行檔上。檢查不需要網路。點擊右下角的 JC.WAAKU 標誌才會開啟外部網頁。
-
-在雙視圖中拖曳可平移，滾輪縮放，雙擊還原。切換到「3D 旋轉」後按住左鍵旋轉，右鍵平移。預覽為透視背面和內壁的正交網格投影。點選非零的檢查項目可篩選，再按「下一處」定位。紫色圈標出目前目標。上方選單可切換檔案。「重新檢查」重新讀取原檔。「複製檢查結果」複製文字報告。
 
 ## 判讀
 
