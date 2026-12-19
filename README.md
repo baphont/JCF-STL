@@ -4,9 +4,7 @@
 
 # JCW-STL｜JC.WAAKU
 
-JCW-STL checks STL files and marks open edges, duplicate faces and intersections on the model. Drop one or more files into the window. Select an issue with a nonzero count and click **Next** to see each location.
-
-Inspection runs offline and leaves the original files unchanged. A purple circle marks the current location. A single hole can have many open edges, so the edge count is not a hole count.
+JCW-STL checks one or more STL files and marks open edges, duplicate faces and intersecting triangles on each model. The original files stay unchanged.
 
 ## Download and start
 
@@ -19,6 +17,8 @@ At startup, the app uses your Windows display language. It supports Traditional 
 [Release history](https://github.com/baphont/JCW-STL/releases) · [Credits](CREDITS.md) · [Support the author](https://link.jc-factory.net/)
 
 ## Inspect a model
+
+Drop your STL files into the window. Select an issue with a nonzero count and click **Next** to inspect each location. A purple circle marks the current location.
 
 Switch files in the top menu. Click **Recheck** to reload a file after editing it, or **Copy report** to copy the results as text.
 
@@ -33,6 +33,8 @@ Drag the empty space at the top to move the window. Double-click there to maximi
 | ![JCW-STL dark](docs/en-US/preview.png) | ![JCW-STL light](docs/en-US/preview-light.png) |
 
 ## Read the results
+
+Inspection runs offline. A single hole can have many open edges, so the edge count alone cannot tell you how many holes there are.
 
 - **Red** marks open edges, non-manifold edges or vertices, conflicting face winding, duplicate faces, near-zero areas, and detected self-intersections. Duplicate and winding counts include all affected faces.
 - **Orange** marks potentially reversed closed shells and slivers with a longest-edge to altitude ratio above 1,000. A reversed shell may represent an intentional cavity.
